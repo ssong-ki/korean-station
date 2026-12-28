@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>韓国語ひと駅</title>
+<meta name="claude:search" content="A Korean trainer for Japanese speakers, with a Japanese interface. Learners fill blanks or dictate words in Korean sentences with audio, katakana readings and spaced review, over 300 words in ten topics. Six built-in Creative Commons YouTube videos, including web dramas and a celebrity interview, are studied line by line with Korean subtitles, Japanese translation and grammar points. Illustrated animated themes, light and dark. Similar to cloze flashcard and drama language apps.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--soft:light-dark(#6a6a6f,#a1a1a6);--line:light-dark(#e3e3e8,#38383a);--fill:light-dark(#ececf0,#2c2c2e);--thumb:light-dark(#fff,#636366);--red:light-dark(#d1102a,#dc1f37);--tint:light-dark(#c40d26,#ff7480);--wash:light-dark(#fcecee,#3a1a1e);--bar:light-dark(#ffffffd9,#1c1c1ed9);--sh:light-dark(#0000000d,#0000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Pretendard,-apple-system,"Apple SD Gothic Neo","Hiragino Sans","Noto Sans KR","Noto Sans JP",sans-serif;letter-spacing:-.012em;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+:lang(ja){font-family:"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:0;word-break:normal}
+button,input{font:inherit;letter-spacing:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;background:none;border-radius:14px;transition:transform .2s,opacity .2s}button:active{transform:scale(.97);opacity:.75}
+:focus-visible{outline:3px solid var(--tint);outline-offset:2px}
+h1,h2,p{margin:0}h1{font-size:34px;font-weight:700;line-height:1.15;letter-spacing:-.025em}h2{font-size:22px;font-weight:700;line-height:1.25;letter-spacing:-.02em;margin:36px 4px 12px}
+.w{max-width:600px;margin:auto;padding-inline:20px}
+.card{background:var(--card);border-radius:24px;box-shadow:0 6px 28px var(--sh)}
+.big{width:100%;min-height:54px;border-radius:27px;background:var(--red);color:#fff;font-weight:600}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+nav{position:fixed;z-index:5;left:50%;bottom:18px;transform:translateX(-50%);display:flex;padding:5px;border-radius:33px;background:var(--bar);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:0 0 0 .5px var(--line),0 10px 34px #00000024}
+nav button{width:102px;height:54px;border-radius:27px;font-size:13px;font-weight:500;line-height:1.2;color:var(--soft)}nav svg{display:block;width:24px;height:24px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=true]{background:var(--fill);color:var(--tint);font-weight:600}
+#home,#list{padding:28px 0 120px}
+#hero{margin-top:20px;padding:22px 20px 20px;text-align:center}
+#pick{display:grid;grid-template-columns:44px 1fr 44px;align-items:center}#pick button{background:var(--fill);border-radius:22px;padding:0}#pick svg{width:18px;height:18px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#tKr{font-weight:600;line-height:1.3}#tKan{font-size:14px;color:var(--soft)}
+#ring{position:relative;width:min(224px,62vw);margin:22px auto 24px}#ring svg{display:block;width:100%;transform:rotate(-90deg)}#ring circle{fill:none;stroke-width:13;stroke:var(--fill)}#ring #arc{stroke:var(--red);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+#ring div{position:absolute;inset:0;display:grid;place-content:center}#rn{font-size:58px;font-weight:700;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}#rt{font-size:14px;color:var(--soft);margin-top:7px}
+#plan{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:22px}#plan span{font-size:13px;color:var(--soft)}#plan span+span{border-left:1px solid var(--line)}#plan b{display:block;font-size:22px;line-height:1.25;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+#map{list-style:none;margin:0;padding:4px 0;overflow:hidden}
+#map button{width:100%;min-height:64px;display:grid;grid-template-columns:32px 1fr auto 18px;gap:14px;align-items:center;text-align:left;padding:0 18px;border-radius:0}
+#map li+li button::before{content:"";position:absolute;top:0;left:64px;right:0;height:1px;background:var(--line)}#map li{position:relative}
+#map i{width:32px;height:32px;border-radius:50%;background:conic-gradient(var(--red) var(--p),var(--fill) 0);-webkit-mask:radial-gradient(closest-side,#0000 72%,#000 75%);mask:radial-gradient(closest-side,#0000 72%,#000 75%)}
+#map b{font-weight:500}#map [aria-pressed=true] b{font-weight:600}#map em{font-style:normal;font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}
+#map svg{width:18px;height:18px;fill:none;stroke:var(--tint);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}#map [aria-pressed=true] svg{visibility:visible}
+#sets{padding:20px 18px 2px}fieldset{border:0;padding:0;margin:0 0 20px}legend{font-size:15px;font-weight:500;padding:0;margin-bottom:8px}
+.seg{display:flex;background:var(--fill);border-radius:12px;padding:3px}.seg button{flex:1;padding:0 4px;font-size:15px;border-radius:10px}.seg [aria-pressed=true]{background:var(--thumb);font-weight:600;box-shadow:0 2px 7px #0000001f}
+#note{color:var(--soft);font-size:13px;padding:12px 18px 0}
+
+
+#study{padding-bottom:40px}
+#top{display:flex;align-items:center;gap:14px;padding-block:14px 18px}#quit{width:44px;border-radius:22px;background:var(--fill);padding:0;flex:none}#quit svg{display:block;margin:auto;width:18px;height:18px;stroke:var(--soft);stroke-width:2.4;stroke-linecap:round}
+#rail{flex:1;height:6px;background:var(--fill);border-radius:3px;overflow:hidden}#rail span{display:block;height:100%;background:var(--red);border-radius:3px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+#cnt{color:var(--soft);font-size:15px;font-variant-numeric:tabular-nums}
+#q1{padding:24px 22px 20px}
+#kind{color:var(--soft);font-size:14px}
+#ko{font-size:18px;margin-top:6px}#ko mark,.tr mark{background:none;color:var(--tint);font-weight:700}
+#ja{font-size:clamp(25px,7vw,32px);font-weight:600;line-height:1.95;margin-top:12px}rt{font-size:.42em;font-weight:400;color:var(--soft)}.nof rt{display:none}
+#gap{display:inline-block;background:var(--fill);border-radius:10px;line-height:1.5;padding:0 10px;margin:0 3px;min-width:2em;text-align:center}#gap.e{color:var(--soft)}#gap.e span{display:inline-block;width:6px;height:6px;border-radius:3px;background:currentColor;margin:0 4px;vertical-align:middle;opacity:.55}
+#gap.k{background:var(--wash);color:var(--tint)}#gap.ok{background:none;color:var(--tint);padding:0;margin:0;min-width:0}
+#ask{margin-top:14px}
+#f{position:relative}#in{width:100%;height:58px;border:0;border-radius:18px;background:var(--card);box-shadow:0 6px 28px var(--sh),inset 0 0 0 1px var(--line);padding:0 92px 0 20px;font-size:19px;font-weight:500;outline-offset:0}#in::placeholder{color:var(--soft);font-weight:400;font-size:16px}
+#f button{position:absolute;right:7px;top:7px;background:var(--red);color:#fff;font-weight:600;font-size:16px;padding:0 18px;border-radius:13px}
+#pad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}#pad button{min-height:58px;background:var(--card);box-shadow:0 3px 12px var(--sh);font-size:22px;font-weight:500;padding:0}#pad button:disabled{opacity:.25}
+.two{display:grid;grid-template-columns:1fr 2fr;gap:8px}#del{background:var(--fill);border-radius:27px;font-weight:500}
+#say1{min-height:24px;margin:10px 4px 0;color:var(--soft);font-size:15px}
+#aid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#aid button{padding:0 16px;border-radius:22px;background:var(--fill);font-size:15px;font-weight:500}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+#fb{margin-top:14px;animation:up .45s cubic-bezier(.2,.8,.2,1)}#ans{padding:20px 22px 22px}
+#res{display:flex;gap:8px;font-size:15px;font-weight:600;margin-bottom:16px}#res::before{content:"";flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;background:#1f8a43 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.200' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 10.500l3 3 5.500-6.500'/%3E%3C/svg%3E")}
+#res.no::before{background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.200' stroke-linecap='round'%3E%3Cpath d='M7 7l6 6M13 7l-6 6'/%3E%3C/svg%3E")}
+#aKan{font-size:clamp(34px,10vw,44px);font-weight:700;line-height:1.2;overflow-wrap:anywhere}#aKana{font-size:18px;color:var(--soft);line-height:1.4}
+#aKr{margin-top:10px}#aKr b{font-weight:600}#aKr small{font-size:15px;color:var(--soft);margin-left:8px}
+#tip{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+.snd{font-size:14px;color:var(--soft);text-align:center}.snd:not(:empty){padding-bottom:12px}#list .snd{position:fixed;left:0;right:0;bottom:92px;pointer-events:none}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}.row button::before{content:"";display:inline-block;border:solid transparent;border-width:5px 0 5px 8px;border-left-color:var(--tint);margin-right:8px}
+.row button,.ex button{background:var(--fill);border-radius:22px;font-size:15px;font-weight:500}
+#done{padding-block:64px 50px;text-align:center}#done h1{margin-bottom:8px}#score{color:var(--soft);margin-bottom:28px}#big{font-size:92px;font-weight:700;line-height:1;letter-spacing:-.05em;margin:26px 0 12px;font-variant-numeric:tabular-nums}
+#miss{text-align:left;margin:0 0 24px;padding:0 20px;list-style:none}#miss li{padding:14px 0}#miss li+li{border-top:1px solid var(--line)}#toHome{width:100%;margin-top:8px;color:var(--tint);font-weight:500}
+
+
+#q{width:100%;height:48px;border:0;border-radius:14px;background:var(--fill);padding:0 16px;margin:18px 0 14px;-webkit-appearance:none;appearance:none}#q::placeholder{color:var(--soft)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 10px;padding:2px 20px}.chips::-webkit-scrollbar{display:none}.chips button{flex:none;padding:0 16px;border-radius:22px;background:var(--card);font-size:15px;font-weight:500}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#lc{color:var(--soft);font-size:13px;margin:16px 18px 8px}#rows{padding:0 18px}
+#rows details{content-visibility:auto;contain-intrinsic-size:auto 76px}#rows details+details{border-top:1px solid var(--line)}#rows summary{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:13px 0;cursor:pointer;list-style:none;font-size:15px}#rows summary::-webkit-details-marker{display:none}
+#rows b{font-size:20px;font-weight:600;margin-right:8px}#rows small{font-size:14px;color:var(--soft)}
+.lv{display:flex;gap:4px}.lv i{width:6px;height:6px;border-radius:3px;background:var(--line)}.lv i.on{background:var(--red)}
+.ex{padding:0 0 18px;font-size:15px}.ex p[lang]{font-size:20px;line-height:2;font-weight:500}.ex button{padding:0 18px;margin-top:12px}
+
+
+#watch{padding:28px 0 120px}.fine{font-size:13px;color:var(--soft);margin:10px 4px 0}
+#mine{padding:20px 18px}#mine .pick{display:flex;align-items:center;gap:12px;min-height:60px;border-bottom:1px solid var(--line);cursor:pointer;position:relative}#mine .pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#mine .pick span{flex:1}#mine .pick small{display:block;font-size:13px;color:var(--soft);overflow-wrap:anywhere}#mine .pick em{font-style:normal;color:var(--tint);font-weight:600;font-size:15px}#mine .pick:focus-within{outline:3px solid var(--tint);border-radius:8px}
+#ytc{padding:18px}#ytc label{display:block;font-size:15px;font-weight:500;margin:0 2px 8px}#ytc textarea+p{margin:8px 2px 12px}#yu,#pt,#hl{width:100%;border:0;border-radius:14px;background:var(--fill);color:var(--ink);font-size:16px;padding:12px 14px}#yu,#hl{height:50px}#yu{margin-bottom:16px}#pt{height:120px;resize:vertical;display:block;line-height:1.5}#ytc details{padding-top:14px}#ytc summary{cursor:pointer;min-height:30px;font-size:15px;color:var(--tint)}
+#keys{padding:18px;margin-top:12px}#keys h3{margin:0 2px;font-size:18px}#keys label{display:block;font-size:15px;font-weight:500;margin:16px 2px 8px}#keys input{width:100%;height:50px;border:0;border-radius:14px;background:var(--fill);color:var(--ink);font-size:16px;padding:12px 14px}#keys .fine{margin:8px 2px 0}#keys a{color:var(--tint)}#keys .big{margin-top:18px}a.big{display:flex;align-items:center;justify-content:center;text-decoration:none}#webgo[hidden]{display:none}#man textarea{margin-top:10px}#yn{margin:12px 2px 14px!important}#toold{margin-top:14px}#toold>summary{cursor:pointer;min-height:44px;padding:10px 4px;font-size:15px;color:var(--tint)}
+#tool{padding:18px}#tool ol{margin:12px 0 16px;padding-left:22px}#tool li{padding:4px 0}
+#rc button{display:block;width:100%;text-align:left;background:var(--card);padding:12px 18px;margin-top:8px;border-radius:18px;overflow-wrap:anywhere}#rc small{color:var(--soft);font-size:13px}
+#mine .big{margin-top:6px}#mine .big:disabled{opacity:.4}#yt{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#yt a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:var(--fill);color:inherit;text-decoration:none;font-size:15px;font-weight:500}
+#saved{padding:0 18px}#saved article{padding:16px 0}#saved article+article{border-top:1px solid var(--line)}.ln{font-size:20px;font-weight:600;line-height:1.8}#saved p{overflow-wrap:anywhere}#saved .k{font-size:16px}#saved small{color:var(--soft);font-size:13px}.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.act button{background:var(--fill);border-radius:22px;padding:0 16px;font-size:15px;font-weight:500}
+.veil{display:block;width:100%;background:var(--fill);color:var(--soft);font-size:15px;font-weight:500;text-align:center;border-radius:14px}
+
+
+#play{padding-bottom:40px}#ptop{display:flex;align-items:center;gap:14px;padding-block:14px 12px}#ptop button{width:44px;border-radius:22px;background:var(--fill);padding:0;flex:none}#ptop svg{display:block;margin:auto;width:18px;height:18px;stroke:var(--soft);stroke-width:2.4;stroke-linecap:round}#ptitle{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stage{position:sticky;top:0;z-index:4;background:var(--bg);padding-bottom:10px}#vid{display:block;width:100%;aspect-ratio:16/9;max-height:52vh;background:#000;border-radius:20px}
+#ybox{border-radius:20px;overflow:hidden;background:#000}#ybox iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:52vh;border:0}
+#jump{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:27px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;margin:12px 0}
+#add{display:flex;gap:8px}#add button{flex:none;padding:0 18px;background:var(--fill);font-weight:600;font-size:15px}#hl{background:var(--card)}
+#cue{padding:18px 20px 20px;min-height:150px}#who{font-size:14px;color:var(--soft)}#cj{font-size:clamp(21px,5.800vw,26px);font-weight:600;line-height:1.85;overflow-wrap:anywhere}#ck{margin-top:6px;overflow-wrap:anywhere}#cj:empty,#ck:empty{display:none}#cue .veil{margin-top:8px}
+#ctl{display:grid;grid-template-columns:1fr 1.300fr 1fr;gap:8px;margin:12px 0}#ctl button{background:var(--card);box-shadow:0 3px 12px var(--sh);min-height:54px;border-radius:27px;font-weight:600;font-size:16px}#ctl #pp{background:var(--red);color:#fff}
+#opt fieldset{margin-bottom:12px}#opt legend{color:var(--soft);font-size:13px;font-weight:400;margin:0 4px 6px}
+#ex{padding:18px 20px;margin-top:12px;font-size:16px}#ex p+p{margin-top:8px}#ex li,#vw li{padding:8px 0}#ex ul,#vw{list-style:none;margin:6px 0 0;padding:0}#ex li+li,#vw li+li{border-top:1px solid var(--line)}#ex small,#vw small{color:var(--soft);font-size:14px}#vw{padding:6px 20px}
+#tr{padding:18px 20px;margin-top:12px}#tr .big{margin-top:12px}#trc{width:100%;margin-top:8px;color:var(--tint);font-weight:500}#trb{height:6px;border-radius:3px;background:var(--fill);overflow:hidden;margin-top:12px}#trb span{display:block;height:100%;width:0;background:var(--red);transition:width .3s}#trm:empty{display:none}#tl small{display:block;font-size:14px;font-weight:400;color:var(--soft)}#tl.nok small{display:none}
+#tl{padding:4px 0;overflow:hidden}#tl button{display:grid;grid-template-columns:44px 1fr;gap:8px;width:100%;text-align:left;padding:12px 18px;border-radius:0;font-weight:500;line-height:1.5;content-visibility:auto;contain-intrinsic-size:auto 56px}#tl button+button{border-top:1px solid var(--line)}#tl time{font-size:13px;color:var(--soft);line-height:26px;font-variant-numeric:tabular-nums}#tl [aria-current=true]{background:var(--wash);color:var(--tint)}#tl span{overflow-wrap:anywhere}
+
+
+:root[data-skin=seoul]{--bg:light-dark(#fff5ee,#140e24);--card:light-dark(#fff,#221a38);--ink:light-dark(#2a1218,#f8f0f6);--soft:light-dark(#74575c,#b9a9c4);--line:light-dark(#f0ddd6,#3a2f55);--fill:light-dark(#f8e7de,#332a4e);--thumb:light-dark(#fff,#574a7d);--red:light-dark(#d1102a,#d8203a);--tint:light-dark(#bd0d25,#ff8c98);--wash:light-dark(#fde4e2,#4a1f3a);--on:light-dark(#3d0f1c,#fff);--bar:light-dark(#ffffffde,#221a38de)}
+:root[data-skin=forest]{--bg:light-dark(#f1f7ee,#08130f);--card:light-dark(#fff,#12211b);--ink:light-dark(#14281e,#eef7f0);--soft:light-dark(#526a5c,#a3bbae);--line:light-dark(#d9e6d8,#263a31);--fill:light-dark(#e3eee0,#1f332a);--thumb:light-dark(#fff,#456655);--red:light-dark(#1f7549,#247a4f);--tint:light-dark(#196340,#83dba9);--wash:light-dark(#dbf0df,#17402d);--on:light-dark(#123a2a,#fff);--bar:light-dark(#ffffffde,#12211bde)}
+:root[data-skin=sea]{--bg:light-dark(#eef7fc,#061220);--card:light-dark(#fff,#0f2135);--ink:light-dark(#0b2536,#ecf5fc);--soft:light-dark(#4b6779,#9fb9cd);--line:light-dark(#d5e6ef,#213a52);--fill:light-dark(#dfeef6,#1a324a);--thumb:light-dark(#fff,#3f6486);--red:light-dark(#0a6aa3,#0e72ad);--tint:light-dark(#075f94,#82cdf8);--wash:light-dark(#d6edf9,#123f60);--on:light-dark(#06304a,#fff);--bar:light-dark(#ffffffde,#0f2135de)}
+:root[data-skin=anime]{--bg:light-dark(#eff5ff,#0b0f26);--card:light-dark(#fff,#181e3e);--ink:light-dark(#111c3a,#f0f2ff);--soft:light-dark(#53607f,#aab1d4);--line:light-dark(#d9e3f7,#2c3560);--fill:light-dark(#e2ebfc,#262e55);--thumb:light-dark(#fff,#4d5890);--red:light-dark(#255fd0,#3466d6);--tint:light-dark(#1f56bf,#a5c0ff);--wash:light-dark(#ffe3ee,#43244f);--on:light-dark(#fff,#fff);--bar:light-dark(#ffffffde,#181e3ede)}
+:root[data-skin=city]{--bg:light-dark(#f5f1fc,#0b0820);--card:light-dark(#fff,#1a1438);--ink:light-dark(#1f1538,#f6f1ff);--soft:light-dark(#665b80,#b3a9d0);--line:light-dark(#e4dcf2,#332a5c);--fill:light-dark(#ebe4f7,#2b2350);--thumb:light-dark(#fff,#584a92);--red:light-dark(#c2125e,#cf1d6a);--tint:light-dark(#ab0d50,#ff8dbd);--wash:light-dark(#fbdfeb,#4c1a48);--on:light-dark(#23124a,#fff);--bar:light-dark(#ffffffde,#1a1438de)}
+:root[data-skin=stage]{--bg:light-dark(#fcf2fb,#12061b);--card:light-dark(#fff,#231030);--ink:light-dark(#2b0f36,#fbf0ff);--soft:light-dark(#71567c,#bfa6cc);--line:light-dark(#efdcee,#42234f);--fill:light-dark(#f5e6f5,#381c46);--thumb:light-dark(#fff,#6d3f86);--red:light-dark(#a81a94,#b525a0);--tint:light-dark(#951483,#ff9be8);--wash:light-dark(#fbdff4,#551a55);--on:light-dark(#fff,#fff);--bar:light-dark(#ffffffde,#231030de)}
+:root[data-skin=mascot]{--bg:light-dark(#fff4ec,#190f1c);--card:light-dark(#fff,#2a1a2c);--ink:light-dark(#33190f,#fdf2ec);--soft:light-dark(#7a5b4e,#c4abb4);--line:light-dark(#f3dfd3,#443044);--fill:light-dark(#fae8dc,#3b283c);--thumb:light-dark(#fff,#6d4b68);--red:light-dark(#bd4517,#c44c1d);--tint:light-dark(#a33a11,#ffb18a);--wash:light-dark(#ffe3d2,#55281f);--on:light-dark(#50200d,#fff);--bar:light-dark(#ffffffde,#2a1a2cde)}
+:root[data-skin=photo]{--red:hsl(var(--ph,220) 62% 36%);--tint:light-dark(hsl(var(--ph,220) 70% 32%),hsl(var(--ph,220) 85% 78%));--wash:light-dark(hsl(var(--ph,220) 70% 94%),hsl(var(--ph,220) 40% 20%));--on:#fff}
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
+body{display:flow-root;position:relative;min-height:100vh;transition:background-color .4s}main{position:relative;z-index:1}
+#scene{position:absolute;inset:0 0 auto;height:clamp(364px,37vw,490px);overflow:hidden;pointer-events:none}#scene svg,#scene img{display:block;width:100%;height:100%;object-fit:cover}#scene>i{position:absolute;inset:auto 0 0;height:84px;background:linear-gradient(to top,var(--bg),transparent)}
+:root[data-skin=photo] #scene::after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#0000 45%)}
+body:not([data-view=home]) #scene{height:clamp(200px,24vw,280px)}#watch .hd,#list .hd{margin-bottom:clamp(104px,14vw,170px)}#list #q{margin-top:0}#watch .hd+h2{margin-top:0}
+@keyframes tw{50%{opacity:.15}}@keyframes wv{to{transform:translateX(var(--w))}}@keyframes bob{50%{transform:translateY(-6px)}}@keyframes drift{50%{transform:translateX(34px)}}@keyframes train{from{transform:translateX(-560px)}to{transform:translateX(860px)}}@keyframes fly{25%{transform:translate(14px,-16px)}50%{transform:translate(-8px,-26px);opacity:.2}75%{transform:translate(-16px,-8px)}}@keyframes ray{from{transform:rotate(var(--a))}to{transform:rotate(calc(var(--a)*-1))}}@keyframes stick{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}@keyframes pulse{50%{transform:scale(1.14)}}@keyframes petal{from{transform:translate(0,-60px)}to{transform:translate(var(--x),300px) rotate(260deg)}}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}@keyframes wave{from{transform:rotate(-7deg)}to{transform:rotate(13deg)}}@keyframes beam{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(16deg)}}@keyframes shoot{0%,86%{opacity:0;transform:translate(120px,-60px)}90%{opacity:1}97%,100%{opacity:0;transform:translate(-160px,80px)}}@keyframes neon{0%,92%,96%,100%{opacity:1}94%{opacity:.45}}
+.train{transform:translateX(160px)}#scene .train{animation:train 17s linear infinite}#scene .tw{animation:tw 4s ease-in-out infinite}#scene .wv{animation:wv 9s linear infinite}#scene .bob{animation:bob 4.500s ease-in-out infinite}#scene .drift{animation:drift 26s ease-in-out infinite}#scene .fly{animation:fly 7s ease-in-out infinite}#scene .ray{animation:ray 5s ease-in-out infinite alternate}#scene .stick{animation:stick .9s ease-in-out infinite alternate}#scene .pulse{animation:pulse 1.800s ease-in-out infinite}#scene .petal{animation:petal 11s linear infinite}#scene .bk{animation:blink 5s infinite}#scene .wave{transform-origin:446px 246px;animation:wave .8s ease-in-out infinite alternate}#scene .beam{animation:beam 9s ease-in-out infinite}#scene .shoot{animation:shoot 7s ease-out infinite}.shoot{opacity:0}#scene .neon{animation:neon 6s infinite}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px}.hd h1{color:var(--on)}.tb{flex:none;display:flex;align-items:center;gap:7px;padding:0 16px 0 12px;border-radius:22px;background:var(--bar);color:var(--ink);font-size:15px;font-weight:600;box-shadow:0 4px 18px #0000001f}.tb svg{width:21px;height:21px;fill:none;stroke:var(--tint);stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}
+#sheet{border:0;padding:0;width:min(600px,100vw);max-width:none;max-height:86vh;margin:auto auto 0;border-radius:30px 30px 0 0;background:var(--bg);color:var(--ink);overflow:auto}#sheet::backdrop{background:#0007}#sheet[open]{animation:up .4s cubic-bezier(.2,.8,.2,1)}@media(min-width:700px){#sheet{margin:auto;border-radius:30px}}
+#sheet>div{padding:22px 20px calc(26px + env(safe-area-inset-bottom,0px))}#sheet .hd h2{margin:0}#shx{padding:0 16px;border-radius:22px;background:var(--fill);font-weight:600;font-size:15px}#modes{margin:18px 0 20px}
+#skins{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 12px}#skins button{padding:0;text-align:left;border-radius:20px}#skins span{display:block;aspect-ratio:16/10;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}#skins svg{display:block;width:100%;height:100%}#skins b{display:block;padding:8px 6px 0;font-weight:500;font-size:15px}#skins [aria-pressed=true] span{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--red)}#skins [aria-pressed=true] b{color:var(--tint);font-weight:700}
+#phr{margin-top:18px}#phr button{width:100%;border-radius:22px;background:var(--fill);font-weight:600;font-size:15px}
+#burst{position:fixed;left:50%;top:44%;z-index:9;pointer-events:none}#burst i{position:absolute;width:12px;height:12px;border-radius:3px;animation:bst 1s cubic-bezier(.1,.7,.3,1) forwards}@keyframes bst{from{transform:scale(.3)}60%{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+
+#web{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:27px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;margin:12px 0}#web:not([hidden])+#jump{background:var(--card);color:var(--tint);box-shadow:0 3px 12px var(--sh)}#web[hidden]{display:none}
+#hero{margin-top:clamp(222px,24vw,300px);padding:16px 18px 18px;box-shadow:0 14px 44px #0000001f}#now{display:grid;grid-template-columns:136px 1fr;gap:20px;align-items:center;margin:14px 2px 18px}#ring{width:136px;margin:0}#ring circle{stroke-width:15}#rn{font-size:40px}#rt{font-size:12.500px;margin-top:4px}
+#plan{display:block;margin:0;text-align:left}#plan span{display:flex;align-items:baseline;justify-content:space-between;padding:8px 0;font-size:14px}#plan span+span{border-left:0;border-top:1px solid var(--line)}#plan b{order:2;font-size:20px}
+#top,#ptop{background:var(--card);border-radius:28px;padding:6px 16px 6px 6px;margin:14px 0;box-shadow:0 6px 28px var(--sh)}#stage{background:none}
+#list .card,#q{box-shadow:0 6px 28px var(--sh)}#q{background:var(--card);margin-top:26px}#done{padding-top:44px}#done h1{color:var(--on)}#dc{padding:26px 20px 22px;margin:34px 0 20px}#dc #score{margin:0}#dc #big{margin:0 0 8px}
+#pal{float:right;width:84px;margin:-4px -4px 0 8px}#pal svg{display:block;width:100%;overflow:visible}#pal:empty{display:none}
+
+:lang(ko){font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;letter-spacing:-.01em}
+.films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}#pickF{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:2px 20px 14px;scroll-padding-left:20px}#pickF::-webkit-scrollbar{display:none}#pickF button{flex:0 0 72%;max-width:300px;scroll-snap-align:start}
+.films button{padding:0;text-align:left;overflow:hidden;border-radius:20px;background:var(--card);box-shadow:0 6px 28px var(--sh);display:flex;flex-direction:column}.films .th{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,var(--red),var(--tint))}.films .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.films .th em{position:absolute;right:8px;bottom:8px;padding:1px 7px;border-radius:7px;background:#000c;color:#fff;font-size:12px;line-height:1.6;font-weight:600;font-style:normal;letter-spacing:0}.films .tx{padding:11px 14px 15px;font-size:14px;line-height:1.4;color:var(--soft)}.films b{display:block;font-size:16px;font-weight:600;line-height:1.35;color:var(--ink);margin-bottom:3px}
+.lvd{color:var(--tint);letter-spacing:.1em}
+#pnt{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}#pnt:empty{display:none}#ja{line-height:2.1}#cj{line-height:2}#tl small{line-height:1.45}
+#again{margin-top:8px}#fK{margin-bottom:14px}#watch .films{margin-bottom:4px}#tl{word-break:keep-all}
+.nk rt{display:none}
+ruby{ruby-align:center}
+.films .th{display:flex;align-items:center;justify-content:center;padding:0 12px 18px;text-align:center;color:#fff;background:linear-gradient(140deg,var(--a),var(--b));font:800 clamp(17px,5vw,24px)/1.2 Pretendard,"Noto Sans KR",sans-serif;word-break:keep-all;letter-spacing:-.03em}
+#watch .films .th{font-size:18px}
+</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true"></div>
+<nav aria-label="メニュー"><button id="navHome" aria-current="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3.5"/><path d="M5 11h14M12 3v8M8.500 14h.01M15.500 14h.01M8 17l-2 4M16 17l2 4"/></svg>学習</button><button id="navWatch"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3.500"/><path d="M10.500 9.500v5l4-2.500z"/></svg>動画</button><button id="navList"><svg viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.500 3.500 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13"/></svg>単語帳</button></nav>
+<main id="home"><div class="w">
+<div class="hd"><h1>韓国語ひと駅</h1><button class="tb" aria-label="テーマを変える"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.700 0 2.200-1.200 1.600-2.400-.7-1.400.2-2.900 1.800-2.900H18a3 3 0 0 0 3-3C21 7 17 3 12 3z"/><path d="M7.500 12h.01M9.500 8h.01M14 7.500h.01"/></svg>テーマ</button></div>
+<section id="hero" class="card">
+<div id="pick"><button id="prevT" aria-label="前のテーマ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><div id="tKr"></div><div id="tKan" lang="ko"></div></div><button id="nextT" aria-label="次のテーマ"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div id="now"><div id="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92"/><circle id="arc" cx="100" cy="100" r="92" pathLength="100" stroke-dasharray="100 200" stroke-dashoffset="100"/></svg><div><span id="rn"></span><span id="rt"></span></div></div><div id="plan"></div></div>
+<button class="big" id="start"></button>
+</section>
+<h2>動画で学ぶ</h2><div class="films" id="pickF"></div>
+<h2>単語のテーマ</h2><ul id="map" class="card"></ul>
+<h2>学習の設定</h2><div id="sets" class="card"></div><p id="note"></p>
+</div></main>
+<main id="study" hidden><div class="w">
+<div id="top"><button id="quit" aria-label="やめる"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="rail"><span></span></div><div id="cnt"></div></div>
+<div class="card" id="q1"><p id="kind"></p><p id="ko"></p><p id="ja" lang="ko"></p><button id="again" class="veil" hidden>もう一度聞く</button></div>
+<div id="ask">
+<form id="f"><input id="in" lang="ko" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="答え" placeholder="ハングルで入力"><button>確認</button></form>
+<div id="tiles"><div id="pad" lang="ko"></div><div class="two"><button id="del">消す</button><button class="big" id="chk">確認</button></div></div>
+<p id="say1" role="status"></p>
+<div id="aid"><button id="hint">ヒント</button><button id="giveup">わからない</button><button id="known">もう知ってる</button><button id="swap"></button></div>
+</div>
+<div id="fb" hidden><div class="card" id="ans"><div id="pal" aria-hidden="true"></div><p id="res" role="status"></p><p id="aKana"></p><p id="aKan" lang="ko"></p><p id="aKr"></p><p id="tip"></p></div><div class="row" role="group" aria-label="聞く"><button id="sSent">例文</button><button id="sSlow">ゆっくり</button><button id="sWord">単語</button></div><p class="snd" role="status"></p><button class="big" id="next">次へ</button></div>
+</div></main>
+<main id="fin" hidden><div class="w" id="done"><h1 lang="ko">수고했어요!</h1><div class="card" id="dc"><p id="big"></p><p id="score"></p></div><ul id="miss" class="card"></ul><button class="big" id="more">続けて学習する</button><button id="toHome">ホームに戻る</button></div></main>
+<main id="list" hidden><div class="w"><div class="hd"><h1>単語帳</h1><button class="tb" aria-label="テーマを変える"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.700 0 2.200-1.200 1.600-2.400-.7-1.400.2-2.900 1.800-2.900H18a3 3 0 0 0 3-3C21 7 17 3 12 3z"/><path d="M7.500 12h.01M9.500 8h.01M14 7.500h.01"/></svg>テーマ</button></div><input id="q" type="search" placeholder="韓国語、カナ、意味で探す" aria-label="単語を探す"><div class="chips" id="fT"></div><div class="chips" id="fS"></div><p id="lc"></p><div id="rows" class="card"></div><p class="snd" role="status"></p></div></main>
+<main id="watch" hidden><div class="w"><div class="hd"><h1>動画</h1><button class="tb" aria-label="テーマを変える"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.700 0 2.200-1.200 1.600-2.400-.7-1.400.2-2.900 1.800-2.900H18a3 3 0 0 0 3-3C21 7 17 3 12 3z"/><path d="M7.500 12h.01M9.500 8h.01M14 7.500h.01"/></svg>テーマ</button></div>
+<div class="chips" id="fK"></div><div class="films" id="films"></div>
+<p class="fine">動画はすべて YouTube のクリエイティブ・コモンズ表示ライセンス（再利用許可）の作品です。字幕は制作者の韓国語字幕をもとに、表記を整えて日本語訳と解説を付けました。</p>
+<h2>保存したセリフ</h2><div class="chips" id="hideJ"></div><div class="card" id="saved"></div><p class="fine" id="none">動画で気に入ったセリフを保存すると、ここに集まります。</p></div></main>
+<main id="play" hidden><div class="w">
+<div id="ptop"><button id="pq" aria-label="動画を閉じる"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="ptitle"></div></div>
+<div id="stage"><div id="ybox"></div></div>
+<div class="card" id="cue"><p id="who"></p><p id="cj" lang="ko"></p><button class="veil" id="sj">韓国語字幕を見る</button><p id="ck"></p><button class="veil" id="sk">日本語訳を見る</button><p id="pnt"></p></div>
+<a id="jump" target="_blank" rel="noopener" hidden>YouTubeでこのセリフを見る</a>
+<div id="ctl"><button id="pv">前のセリフ</button><button id="pp">再生</button><button id="nx">次のセリフ</button></div>
+<div class="act" id="la"><button id="rp">もう一度</button><button id="sv">保存</button><button id="cp">コピー</button></div>
+<p class="fine" id="pm" role="status"></p>
+<h2 id="vh">このセリフに出た単語</h2><ul class="card" id="vw"></ul>
+<h2>見かた</h2><div id="opt"></div>
+<h2>すべてのセリフ</h2><div class="card" id="tl"></div>
+<p class="fine" id="cr"></p>
+</div></main>
+<div id="burst" aria-hidden="true"></div>
+<dialog id="sheet" aria-labelledby="sht"><div><div class="hd"><h2 id="sht">テーマ</h2><button id="shx">完了</button></div><div class="seg" id="modes" role="group" aria-label="画面の明るさ"></div><div id="skins"></div><div id="phr" hidden><button onclick="document.getElementById('phf').click()">写真を変える</button><p class="fine" id="phm" role="status">好きな写真を背景にできます。写真はこの端末にだけ保存されます。</p></div><input type="file" id="phf" accept="image/*" hidden></div></dialog>
+<script>
+// 1行 = 単語|意味|漢字|例文(_ = 空欄)|訳(*強調*)|メモ
+const TOPICS=[
+{id:'talk',kr:'あいさつと会話',kan:'인사와 대화',w:`
+안녕하세요|こんにちは||처음 뵙겠습니다. _?|はじめまして。*こんにちは*。|朝・昼・夜いつでも使える。友だちには 안녕。
+감사합니다|ありがとうございます|感謝|도와주셔서 _.|手伝ってくださって*ありがとうございます*。|くだけた言い方は 고마워요 / 고마워。
+죄송합니다|申し訳ありません|罪悚|늦어서 정말 _.|遅れて本当に*申し訳ありません*。|友だちには 미안해。
+괜찮아요|大丈夫です||저는 _. 걱정하지 마세요.|私は*大丈夫です*。心配しないでください。|断るときの「けっこうです」にもなる。
+네|はい||_, 알겠습니다.|*はい*、わかりました。|聞き返すときの「え？」も 네?
+아니요|いいえ||_, 아직 안 먹었어요.|*いいえ*、まだ食べていません。|くだけると 아뇨。タメ口は 아니。
+이름|名前||_이 뭐예요?|*名前*は何ですか。|目上の人には 성함이 어떻게 되세요?
+친구|友だち|親旧|이쪽은 제 _예요.|こちらは私の*友だち*です。|漢字は「親旧」。
+사람|人||저는 일본 _이에요.|私は日本*人*です。|数えるときは 한 명, 두 명。
+오늘|今日||_ 뭐 해요?|*今日*何しますか。|昨日は 어제、明日は 내일。
+내일|明日|来日|_ 시간 있어요?|*明日*時間ありますか。|あさっては 모레。
+지금|今|只今|_ 어디예요?|*今*どこですか。|待ち合わせの電話でよく使う一言。
+같이|一緒に||저랑 _ 가요.|私と*一緒に*行きましょう。|つづりは 같이、発音は「カチ」。
+진짜|本当、マジで|真-|_ 맛있어요!|*本当に*おいしいです！|相づちの 진짜? は「マジ？」。
+정말|本当に|正-|_ 보고 싶었어요.|*本当に*会いたかったです。|진짜 より少していねいな響き。
+조금|少し||_만 기다려 주세요.|*少し*だけ待ってください。|話し言葉では 좀。
+많이|たくさん||_ 드세요.|*たくさん*召し上がってください。|食事をすすめる決まり文句。
+다시|もう一度||_ 한번 말해 주세요.|*もう一度*言ってください。|聞き取れなかったときに便利。
+천천히|ゆっくり||_ 말해 주세요.|*ゆっくり*話してください。|聞き取れないときの必須フレーズ。
+아직|まだ||숙제가 _ 안 끝났어요.|宿題が*まだ*終わっていません。|「もう」は 벌써 / 이미。
+벌써|もう、すでに||_ 열두 시예요.|*もう*12時です。|驚きの気持ちが入る「もう」。
+그럼|じゃあ||_ 내일 봐요.|*じゃあ*、また明日。|그러면 の縮約。返事の 그럼요 は「もちろんです」。
+그냥|ただ、なんとなく||_ 전화했어요.|*なんとなく*電話しました。|理由がないときの万能ことば。
+뭐|何||지금 _ 해?|今*何*してる？|무엇 の話し言葉。
+왜|なぜ、どうして||_ 웃어요?|*どうして*笑うんですか。|返事の 왜? は「何？どうしたの？」。
+언제|いつ||생일이 _예요?|誕生日は*いつ*ですか。|
+어디|どこ||화장실이 _예요?|トイレは*どこ*ですか。|
+누구|誰||저 사람은 _예요?|あの人は*誰*ですか。|「誰が」は 누가 になる。
+얼마나|どのくらい||시간이 _ 걸려요?|時間は*どのくらい*かかりますか。|値段は 얼마예요?
+부탁|お願い|付託|_이 하나 있어요.|*お願い*が一つあります。|잘 부탁드립니다 は「よろしくお願いします」。
+생일|誕生日|生日|_ 축하해요!|*誕生日*おめでとう！|漢字は「生日」。
+가족|家族|家族|_이 몇 명이에요?|*家族*は何人ですか。|
+집|家||주말에는 _에서 쉬어요.|週末は*家*で休みます。|発音は「チプ」。
+전화|電話|電話|나중에 _할게요.|あとで*電話*しますね。|할게요 は「〜しますね」という約束。
+약속|約束|約束|오늘은 _이 있어요.|今日は*約束*があります。|日本語の「予定がある」に近い。
+이야기|話||재미있는 _네요.|面白い*話*ですね。|話し言葉では 얘기。
+한국어|韓国語|韓国語|_를 공부하고 있어요.|*韓国語*を勉強しています。|くだけると 한국말。
+일본|日本|日本|_에서 왔어요.|*日本*から来ました。|
+질문|質問|質問|_ 있어요?|*質問*ありますか。|
+대답|返事、答え|対答|빨리 _해 주세요.|早く*返事*してください。|`},
+{id:'love',kr:'恋愛と気持ち',kan:'연애와 감정',w:`
+사랑해|愛してる||나도 너를 _.|私もあなたを*愛してる*。|ていねいに言うと 사랑해요。
+좋아해요|好きです||저 사실 선배를 _.|私、実は先輩が*好きです*。|「〜が好き」は 을/를 좋아하다。助詞に注意。
+보고 싶어|会いたい||너무 _.|すごく*会いたい*。|直訳は「見たい」。
+남자친구|彼氏|男子親旧|_ 있어요?|*彼氏*いますか。|略して 남친。
+여자친구|彼女|女子親旧|제 _예요.|私の*彼女*です。|略して 여친。
+커플|カップル||저 _ 정말 잘 어울려요.|あの*カップル*、本当にお似合いです。|ペアルックは 커플룩。
+첫사랑|初恋||그 사람은 제 _이에요.|その人は私の*初恋*です。|
+데이트|デート||주말에 _할까요?|週末に*デート*しましょうか。|
+고백|告白|告白|어제 _을 받았어요.|昨日*告白*されました。|「告白する」は 고백하다。
+썸|友だち以上恋人未満||우리 지금 _ 타는 거야?|私たち今、*いい感じ*なの？|英語 something から。썸을 타다 で使う。
+연애|恋愛|恋愛|_ 해 본 적 있어요?|*恋愛*したことありますか。|発音は「ヨネ」。
+결혼|結婚|結婚|내년에 _해요.|来年*結婚*します。|
+헤어졌어|別れた||우리 지난주에 _.|私たち、先週*別れた*。|基本形は 헤어지다。「また会おう」と別れるときも使う。
+설레요|ときめきます||문자만 와도 _.|メッセージが来るだけで*ときめきます*。|基本形は 설레다。
+행복해요|幸せです|幸福|너랑 있으면 _.|あなたといると*幸せです*。|
+외로워|さびしい||혼자 있으면 좀 _.|一人でいるとちょっと*さびしい*。|基本形は 외롭다。
+슬퍼요|悲しいです||그 드라마는 너무 _.|そのドラマはとても*悲しいです*。|基本形は 슬프다。
+기뻐요|うれしいです||다시 만나서 정말 _.|また会えて本当に*うれしいです*。|좋아요 もよく使う。
+화났어|怒った||왜 그래? _?|どうしたの？*怒った*？|基本形は 화나다。
+부끄러워요|恥ずかしいです||칭찬하면 _.|ほめられると*恥ずかしいです*。|
+무서워|怖い||혼자 자는 거 _.|一人で寝るの*怖い*。|基本形は 무섭다。
+걱정|心配||너무 _하지 마.|あまり*心配*しないで。|
+마음|心、気持ち||제 _을 받아 주세요.|私の*気持ち*を受け取ってください。|마음에 들다 は「気に入る」。
+거짓말|うそ||_하지 마.|*うそ*つかないで。|
+비밀|秘密|秘密|이건 우리만의 _이야.|これは私たちだけの*秘密*だよ。|
+약간|ちょっと|若干|_ 이상한 것 같아.|*ちょっと*変な気がする。|若者は「なんか」の感覚で連発する。
+질투|やきもち|嫉妬|지금 _하는 거야?|今*やきもち*焼いてるの？|
+귀여워|かわいい||웃는 얼굴이 진짜 _.|笑った顔が本当に*かわいい*。|基本形は 귀엽다。
+예뻐요|きれいです||오늘 정말 _.|今日本当に*きれいです*。|基本形は 예쁘다。
+멋있어|かっこいい||무대 위에서 제일 _.|ステージの上でいちばん*かっこいい*。|基本形は 멋있다。
+성격|性格|性格|_이 정말 좋아요.|*性格*が本当にいいです。|
+이상형|理想のタイプ|理想型|_이 어떻게 돼요?|*理想のタイプ*はどんな人ですか。|
+선물|プレゼント|膳物|이건 제 _이에요.|これは私の*プレゼント*です。|
+기념일|記念日|記念日|오늘은 우리 _이야.|今日は私たちの*記念日*だよ。|付き合って100日目を祝う習慣がある。
+손|手||_ 잡아도 돼?|*手*つないでもいい？|
+연락|連絡|連絡|왜 _ 안 했어?|どうして*連絡*しなかったの？|発音は「ヨルラク」。`},
+{id:'food',kr:'ごはんとカフェ',kan:'밥과 카페',w:`
+맛있어요|おいしいです||이 집 냉면 진짜 _.|この店の冷麺、本当に*おいしいです*。|まずいは 맛없어요。
+배고파|おなかすいた||나 너무 _.|私、すごく*おなかすいた*。|基本形は 배고프다。
+배불러요|おなかいっぱいです||벌써 _.|もう*おなかいっぱいです*。|基本形は 배부르다。
+밥|ごはん||_ 먹었어요?|*ごはん*食べましたか。|「元気？」くらいの軽いあいさつでもある。
+물|水||_ 좀 주세요.|*お水*ください。|韓国の食堂の水はたいていセルフ。
+커피|コーヒー||_ 한 잔 할까요?|*コーヒー*一杯いかがですか。|アイスアメリカーノは略して 아아。
+메뉴|メニュー||_ 좀 보여 주세요.|*メニュー*を見せてください。|
+주문|注文|注文|_하시겠어요?|*ご注文*なさいますか。|店員さんの決まり文句。
+주세요|ください||이거 하나 _.|これ一つ*ください*。|旅行でいちばん使う一言。
+추천|おすすめ|推薦|_해 주세요.|*おすすめ*してください。|
+포장|持ち帰り|包装|_해 주세요.|*持ち帰り*にしてください。|食べ残しを包んでもらうときにも言える。
+계산|会計|計算|_할게요.|*お会計*お願いします。|
+매워요|からいです||이거 많이 _?|これ、とても*からいですか*？|からくないは 안 매워요。
+달아요|甘いです||이 케이크는 좀 _.|このケーキはちょっと*甘いです*。|基本形は 달다。
+짜요|しょっぱいです||국이 조금 _.|スープが少し*しょっぱいです*。|基本形は 짜다。
+뜨거워요|熱いです||조심하세요. _.|気をつけてください。*熱いです*。|天気の「暑い」は 더워요。
+차가운|冷たい||_ 물 있어요?|*冷たい*水ありますか。|基本形は 차갑다。
+고기|肉||오늘은 _ 먹으러 가자.|今日は*お肉*食べに行こう。|
+김치|キムチ||_ 더 주세요.|*キムチ*もっとください。|おかずのおかわりは無料が多い。
+치킨|フライドチキン||_에는 맥주죠.|*チキン*にはビールでしょう。|チキンとビールで 치맥。
+라면|ラーメン||_ 먹고 갈래?|*ラーメン*食べてく？|ドラマでは「うちに寄ってく？」の意味にもなる。
+떡볶이|トッポッキ||_는 매워도 맛있어요.|*トッポッキ*はからくてもおいしいです。|
+반찬|おかず|飯饌|_이 정말 많네요.|*おかず*が本当に多いですね。|
+술|お酒||저는 _을 잘 못 마셔요.|私は*お酒*があまり飲めません。|
+건배|乾杯|乾杯|다 같이 _!|みんなで*乾杯*！|くだけた席では 짠!
+맛집|おいしい店||여기 유명한 _이에요.|ここは有名な*おいしい店*です。|맛 + 집。
+식당|食堂|食堂|근처에 좋은 _ 있어요?|近くにいい*食堂*ありますか。|
+숟가락|スプーン||_ 하나만 더 주세요.|*スプーン*もう一つください。|箸は 젓가락。
+접시|お皿||작은 _ 있어요?|小さい*お皿*ありますか。|取り皿は 앞접시。
+일인분|一人前|一人分|삼겹살 _ 주세요.|サムギョプサル*一人前*ください。|焼肉は二人前からの店が多い。
+아침|朝、朝ごはん||_ 먹었어?|*朝ごはん*食べた？|점심は昼、저녁は夜。食事も指す。
+저녁|夕方、夕飯||_에 뭐 먹을까?|*夕飯*何食べようか。|
+디저트|デザート||_ 먹을 배는 따로 있어요.|*デザート*は別腹です。|
+우유|牛乳|牛乳|_ 빼고 주세요.|*牛乳*抜きでください。|
+빼고|抜いて||고수 _ 주세요.|パクチー*抜き*でください。|「入れて」は 넣어서。
+잘 먹겠습니다|いただきます||와, 맛있겠다! _!|わあ、おいしそう！*いただきます*！|食べ終わったら 잘 먹었습니다。`},
+{id:'fan',kr:'推し活とエンタメ',kan:'덕질과 연예',w:`
+최애|最推し|最愛|제 _는 메인 보컬이에요.|私の*最推し*はメインボーカルです。|漢字は「最愛」。
+팬|ファン||데뷔 때부터 _이에요.|デビューの時からの*ファン*です。|
+노래|歌||이 _ 정말 좋아요.|この*歌*、本当に好きです。|歌うは 노래를 부르다。
+춤|踊り、ダンス||_을 너무 잘 춰요.|*ダンス*がとても上手です。|踊るは 춤을 추다。
+가수|歌手|歌手|어릴 때부터 _가 꿈이었어요.|子どもの頃から*歌手*が夢でした。|
+배우|俳優|俳優|이 _ 연기 진짜 잘해요.|この*俳優*、演技が本当に上手です。|
+무대|ステージ|舞台|어제 _ 최고였어요.|昨日の*ステージ*、最高でした。|
+콘서트|コンサート||_ 표를 겨우 구했어요.|*コンサート*のチケットをやっと取りました。|チケット争奪戦は 티켓팅。
+앨범|アルバム||새 _이 나왔어요.|新しい*アルバム*が出ました。|
+컴백|カムバック||다음 달에 _한대요.|来月*カムバック*するそうです。|新曲で活動を再開すること。
+응원|応援|応援|항상 _할게요.|いつも*応援*しています。|
+직캠|推しカメラ動画||이 _ 백 번은 봤어요.|この*推しカメラ*、100回は見ました。|직접 + 카메라。
+응원봉|ペンライト|応援棒|_ 꼭 챙겨!|*ペンライト*絶対持ってきて！|
+데뷔|デビュー||드디어 _했어요.|ついに*デビュー*しました。|
+연습생|練習生|練習生|_ 생활을 5년 했어요.|*練習生*生活を5年しました。|
+드라마|ドラマ||요즘 무슨 _ 봐요?|最近どんな*ドラマ*見てますか。|一気見は 정주행。
+영화|映画|映画|_ 보러 갈래요?|*映画*見に行きませんか。|
+예능|バラエティ番組|芸能|이 _ 진짜 웃겨요.|この*バラエティ*、本当に面白いです。|
+자막|字幕|字幕|_ 없이 보고 싶어요.|*字幕*なしで見たいです。|学習者みんなの目標。
+주인공|主人公|主人公|_이 너무 불쌍해요.|*主人公*がかわいそうすぎます。|
+사인|サイン||_ 받아도 될까요?|*サイン*もらってもいいですか。|
+생방송|生放送|生放送|지금 _ 중이에요.|今*生放送*中です。|
+입덕|沼落ち|入-|저 어제 _했어요.|私、昨日*沼落ち*しました。|ファンをやめるのは 탈덕。
+덕질|推し活||_은 행복이에요.|*推し活*は幸せです。|「オタク」由来の 덕후 から。
+대박|すごい、やばい|大-|_! 진짜야?|*やばい*！本当？|うれしい驚きに。
+최고|最高|最高|역시 우리 오빠가 _야.|やっぱりうちのオッパが*最高*だよ。|
+목소리|声||_가 너무 좋아요.|*声*がとても好きです。|
+가사|歌詞|歌詞|_가 마음에 와닿아요.|*歌詞*が心に響きます。|
+팬미팅|ファンミーティング||일본에서 _을 해요.|日本で*ファンミ*をします。|略して 팬미。
+1위|1位|一位|드디어 _ 했어요!|ついに*1位*になりました！|読みは 일위。`},
+{id:'shop',kr:'買い物',kan:'쇼핑',w:`
+얼마예요|いくらですか||이거 _?|これ*いくらですか*。|
+비싸요|高いです||생각보다 _.|思ったより*高いです*。|基本形は 비싸다。
+싸요|安いです||여기가 제일 _.|ここがいちばん*安いです*。|基本形は 싸다。
+깎아|まけて||조금만 _ 주세요.|少しだけ*まけて*ください。|市場で使ってみたい。
+할인|割引|割引|지금 _ 중이에요.|今*割引*中です。|
+옷|服||이 _ 입어 봐도 돼요?|この*服*着てみてもいいですか。|
+신발|靴||_ 사이즈가 어떻게 되세요?|*靴*のサイズはおいくつですか。|韓国は 240 のように mm で言う。
+가방|かばん||이 _ 다른 색 있어요?|この*かばん*、違う色ありますか。|
+화장품|化粧品|化粧品|_을 사러 왔어요.|*化粧品*を買いに来ました。|
+사이즈|サイズ||한 _ 큰 거 있어요?|ワン*サイズ*大きいのありますか。|
+색깔|色||이 _ 예쁘다.|この*色*きれい。|
+영수증|レシート|領収証|_ 드릴까요?|*レシート*要りますか。|要らないときは 괜찮아요。
+봉투|袋|封套|_ 필요하세요?|*袋*はご利用ですか。|
+카드|カード||_로 계산할게요.|*カード*で払います。|
+현금|現金|現金|_밖에 없어요.|*現金*しかありません。|
+교환|交換|交換|다른 걸로 _할 수 있어요?|別のものに*交換*できますか。|返金は 환불。
+환불|払い戻し|還払|_은 안 됩니다.|*返金*はできません。|
+어울려요|似合います||그 색 정말 잘 _.|その色、とてもよく*似合います*。|基本形は 어울리다。
+입어|着て||한번 _ 보세요.|一度*着て*みてください。|くつは 신어 보세요。
+작아요|小さいです||저한테는 좀 _.|私にはちょっと*小さいです*。|大きいは 커요。
+커요|大きいです||바지가 너무 _.|ズボンが*大き*すぎます。|基本形は 크다。
+새|新しい||_ 신발을 샀어요.|*新しい*靴を買いました。|鳥も 새。
+유행|流行|流行|요즘 이게 _이에요.|最近これが*流行*っています。|
+인기|人気|人気|이 제품이 제일 _ 많아요.|この商品がいちばん*人気*があります。|発音は「インキ」。
+품절|売り切れ|品切|죄송해요. _이에요.|すみません。*売り切れ*です。|
+택배|宅配便|宅配|_가 아직 안 왔어요.|*宅配便*がまだ来ていません。|
+구경|見物||그냥 _하는 거예요.|ただ*見て*いるだけです。|店員さんに声をかけられたときに。
+하나|一つ||이거 _ 더 주세요.|これもう*一つ*ください。|数えるときは 하나, 둘, 셋。`},
+{id:'trip',kr:'旅行と天気',kan:'여행과 날씨',w:`
+여행|旅行|旅行|혼자 _ 왔어요.|一人で*旅行*に来ました。|
+공항|空港|空港|_까지 얼마나 걸려요?|*空港*までどのくらいかかりますか。|
+지하철|地下鉄|地下鉄|_ 타고 가요.|*地下鉄*に乗って行きます。|「〜に乗る」は 을/를 타다。
+버스|バス||이 _ 명동 가요?|この*バス*、明洞に行きますか。|
+택시|タクシー||_ 불러 주세요.|*タクシー*を呼んでください。|
+역|駅|駅|다음 _에서 내리세요.|次の*駅*で降りてください。|
+갈아타|乗り換え||시청역에서 _ 주세요.|市庁駅で*乗り換え*てください。|基本形は 갈아타다。
+출구|出口|出口|3번 _로 나오세요.|3番*出口*から出てください。|待ち合わせは出口番号で決める。
+표|切符|票|_ 두 장 주세요.|*切符*2枚ください。|
+오른쪽|右||_으로 가세요.|*右*に行ってください。|
+왼쪽|左||_에 있어요.|*左*にあります。|
+똑바로|まっすぐ||이 길로 _ 가세요.|この道を*まっすぐ*行ってください。|쭉 가세요 もよく使う。
+가까워요|近いです||여기서 아주 _.|ここからとても*近いです*。|遠いは 멀어요。
+멀어요|遠いです||걸어가기에는 _.|歩いて行くには*遠いです*。|
+지도|地図|地図|_를 보면서 왔어요.|*地図*を見ながら来ました。|
+화장실|トイレ|化粧室|_ 좀 써도 돼요?|*トイレ*を使ってもいいですか。|漢字は「化粧室」。
+호텔|ホテル||_ 체크인은 세 시예요.|*ホテル*のチェックインは3時です。|
+예약|予約|予約|인터넷으로 _했어요.|ネットで*予約*しました。|
+짐|荷物||_ 좀 맡겨도 될까요?|*荷物*を預けてもいいですか。|
+사진|写真|写真|_ 좀 찍어 주세요.|*写真*を撮ってください。|撮るときの掛け声は 하나, 둘, 셋!
+바다|海||_가 보고 싶어요.|*海*が見たいです。|
+시장|市場|市場|_에 가면 재미있어요.|*市場*に行くと楽しいです。|
+길|道||_을 잃어버렸어요.|*道*に迷ってしまいました。|
+도착|到着|到着|곧 _해요.|もうすぐ*到着*します。|
+출발|出発|出発|몇 시에 _해요?|何時に*出発*しますか。|
+여권|パスポート|旅券|_ 보여 주세요.|*パスポート*を見せてください。|発音は「ヨックォン」。
+날씨|天気||오늘 _ 좋네요.|今日は*天気*がいいですね。|
+더워요|暑いです||여름에는 너무 _.|夏はとても*暑いです*。|
+추워요|寒いです||서울의 겨울은 정말 _.|ソウルの冬は本当に*寒いです*。|
+비|雨||밖에 _ 와요.|外は*雨*が降っています。|「降る」は 오다（来る）を使う。
+눈|雪||첫_이 왔어요!|初*雪*が降りました！|目も 눈。
+우산|傘|雨傘|_ 가져왔어?|*傘*持ってきた？|
+한강|漢江|漢江|_에서 라면 먹자.|*漢江*でラーメン食べよう。|コンビニの即席ラーメンが定番。`},
+{id:'sns',kr:'SNSと若者ことば',kan:'SNS와 신조어',w:`
+ㅋㅋㅋ|（笑）||그게 뭐야 _|何それ*（笑）*|数が多いほど面白い。ひとつだけの ㅋ は冷たい印象。
+ㅠㅠ|（泣）||너무 슬퍼 _|悲しすぎる*（泣）*|涙を流している目の形。
+톡|LINE、メッセージ||집에 가면 _해.|家に着いたら*LINE*して。|カカオトークから。
+답장|返信|答状|_이 너무 늦어.|*返信*が遅すぎる。|
+읽씹|既読スルー||_하지 마.|*既読スルー*しないで。|읽다 + 씹다（かむ、無視する）。
+셀카|自撮り||같이 _ 찍자.|一緒に*自撮り*しよう。|셀프 카메라 の略。
+인스타|インスタ||_ 아이디 알려 줘.|*インスタ*のID教えて。|「インスタ映え」は 인스타 감성。
+댓글|コメント||_ 달아 줘.|*コメント*つけて。|
+좋아요|いいね||_ 눌러 주세요.|*いいね*押してください。|「好きです」「いいです」も同じ形。
+구독|チャンネル登録|購読|_과 알림 설정 부탁드려요.|*チャンネル登録*と通知設定お願いします。|
+꿀잼|超面白い||이 영상 진짜 _.|この動画、マジで*超面白い*。|つまらないは 노잼。
+노잼|つまらない||솔직히 좀 _이었어.|正直ちょっと*つまらなかった*。|NO + 재미。
+헐|えっ、うわ||_, 말도 안 돼.|*えっ*、ありえない。|驚きや呆れに。目上には使わない。
+짱|最高、いちばん||우리 엄마가 _이야.|うちのママが*最高*。|
+심쿵|胸キュン|心-|웃는 거 보고 _했어.|笑ってるの見て*キュン*とした。|심장이 쿵 の略。
+인싸|陽キャ、人気者||너 완전 _네.|君、完全に*陽キャ*だね。|insider から。逆は 아싸。
+완전|完全に、めっちゃ|完全|이거 _ 맛있어.|これ*めっちゃ*おいしい。|
+너무|とても、〜すぎる||_ 좋아!|*めっちゃ*いい！|良い意味にも悪い意味にも。
+개웃겨|めっちゃウケる||이거 봐, _.|これ見て、*めっちゃウケる*。|개 は強調の俗語。友だち同士だけで。
+가성비|コスパ|価性比|여기 _ 좋아요.|ここ*コスパ*いいです。|
+갑자기|急に||_ 왜 그래?|*急に*どうしたの？|
+소확행|小さな幸せ|小確幸|퇴근 후 맥주가 내 _이야.|仕事帰りのビールが私の*小さな幸せ*。|村上春樹の「小確幸」から。
+먹방|食べる配信|-放|밤에 _ 보면 안 돼.|夜に*モッパン*見ちゃだめ。|먹는 방송 の略。
+단톡방|グループトーク|団-房|_에 올렸어.|*グループトーク*に上げたよ。|`},
+{id:'work',kr:'学校と仕事',kan:'학교와 회사',w:`
+학교|学校|学校|_에 가기 싫어요.|*学校*に行きたくないです。|
+학생|学生|学生|저는 대_이에요.|私は大*学生*です。|
+선생님|先生|先生-|_, 질문 있어요.|*先生*、質問があります。|必ず 님 をつける。
+선배|先輩|先輩|_, 밥 사 주세요!|*先輩*、ごはんおごってください！|後輩は 후배。
+수업|授業|授業|오늘 _은 휴강이에요.|今日の*授業*は休講です。|
+시험|試験|試験|내일 _ 있어요.|明日*試験*があります。|
+숙제|宿題|宿題|_ 다 했어?|*宿題*全部やった？|大学では 과제。
+과제|課題|課題|_ 때문에 잠을 못 잤어요.|*課題*のせいで寝られませんでした。|
+공부|勉強|工夫|요즘 열심히 _하고 있어요.|最近一生懸命*勉強*しています。|漢字は「工夫」。
+회사|会社|会社|_까지 한 시간 걸려요.|*会社*まで1時間かかります。|
+회의|会議|会議|_가 길어졌어요.|*会議*が長引きました。|
+일|仕事||_ 끝나고 만나요.|*仕事*が終わってから会いましょう。|
+알바|バイト||편의점에서 _해요.|コンビニで*バイト*しています。|아르바이트 の略。
+출근|出勤|出勤|몇 시에 _해요?|何時に*出勤*しますか。|退勤は 퇴근。
+퇴근|退勤|退勤|_하고 한잔해요.|*仕事帰り*に一杯やりましょう。|
+월급|給料|月給|드디어 _날이에요!|ついに*給料*日です！|
+바빠요|忙しいです||이번 주는 좀 _.|今週はちょっと*忙しいです*。|基本形は 바쁘다。
+피곤해요|疲れました|疲困|오늘은 너무 _.|今日はとても*疲れました*。|
+힘들어요|大変です、つらいです||월요일은 항상 _.|月曜日はいつも*つらいです*。|
+수고하셨습니다|お疲れさまでした|受苦|오늘도 _!|今日も*お疲れさまでした*！|目上の人には 고생 많으셨습니다 が無難。
+쉬는 날|休みの日||내일은 _이에요.|明日は*休みの日*です。|
+휴가|休暇|休暇|_ 때 어디 가요?|*休暇*はどこに行きますか。|
+준비|準備|準備|_ 다 됐어요?|*準備*できましたか。|
+늦었어요|遅れました||미안해요. 조금 _.|ごめんなさい。少し*遅れました*。|基本形は 늦다。
+빨리|早く||_ 가자!|*早く*行こう！|速さの「速く」も同じ。
+열심히|一生懸命||_ 할게요.|*一生懸命*やります。|
+잘해요|上手です||한국말 진짜 _!|韓国語、本当に*上手です*！|言われたら 아니에요 と照れてみよう。
+어려워요|難しいです||발음이 제일 _.|発音がいちばん*難しいです*。|易しいは 쉬워요。
+쉬워요|簡単です||생각보다 _.|思ったより*簡単です*。|
+할 수 있어|できる||너라면 _.|あなたなら*できる*。|「できない」は 할 수 없어 / 못 해。
+합격|合格|合格|시험에 _했어요!|試験に*合格*しました！|
+꿈|夢||제 _은 통역사예요.|私の*夢*は通訳者です。|`},
+{id:'time',kr:'時間と季節',kan:'시간과 계절',w:`
+시간|時間|時間|_ 있으면 연락해요.|*時間*があれば連絡してください。|
+하루|一日||좋은 _ 보내세요.|よい*一日*をお過ごしください。|別れ際の定番。
+주말|週末|週末|_에 뭐 했어요?|*週末*に何しましたか。|
+월요일|月曜日|月曜日|_은 너무 싫어요.|*月曜日*は大嫌いです。|
+금요일|金曜日|金曜日|드디어 _이다!|ついに*金曜日*だ！|燃える金曜日は 불금。
+어제|昨日||_는 비가 왔어요.|*昨日*は雨が降りました。|
+매일|毎日|毎日|_ 한국 음악을 들어요.|*毎日*韓国の音楽を聞きます。|
+가끔|時々||_ 혼자 영화를 봐요.|*時々*一人で映画を見ます。|
+자주|よく、頻繁に||여기 _ 와요?|ここ*よく*来ますか。|
+항상|いつも|恒常|_ 고마워요.|*いつも*ありがとう。|
+나중에|あとで||_ 다시 올게요.|*あとで*また来ます。|
+먼저|先に||_ 갈게요.|*お先に*失礼します。|
+요즘|最近||_ 어떻게 지내요?|*最近*どうですか。|
+옛날|昔||_ 사진을 찾았어요.|*昔*の写真を見つけました。|
+올해|今年||_ 목표는 한국 여행이에요.|*今年*の目標は韓国旅行です。|来年は 내년。
+다음|次||_에 또 만나요.|*次*もまた会いましょう。|
+마지막|最後||이게 _ 기회야.|これが*最後*のチャンスだよ。|
+처음|初めて||한국은 _이에요.|韓国は*初めて*です。|
+봄|春||_에는 벚꽃이 예뻐요.|*春*は桜がきれいです。|夏 여름、秋 가을、冬 겨울。
+여름|夏||_ 휴가 때 부산에 가요.|*夏*休みに釜山に行きます。|
+가을|秋||_ 하늘이 정말 높아요.|*秋*の空が本当に高いです。|
+겨울|冬||_에는 붕어빵이 최고예요.|*冬*はたい焼きが最高です。|
+아침마다|毎朝||_ 운동해요.|*毎朝*運動します。|〜마다 は「〜ごとに」。
+잠깐|ちょっとの間|暫間|_만요!|*ちょっと*待ってください！|人の前を通るときにも。`},
+{id:'verb',kr:'よく使う動詞',kan:'자주 쓰는 동사',w:`
+가요|行きます||같이 _!|一緒に*行きましょう*！|上がり調子なら「行きますか」。
+왔어요|来ました||친구가 _.|友だちが*来ました*。|基本形は 오다。
+먹었어|食べた||점심 뭐 _?|お昼何*食べた*？|基本形は 먹다。
+마셔요|飲みます||커피를 하루에 세 잔 _.|コーヒーを一日三杯*飲みます*。|基本形は 마시다。
+봐요|見ます||자기 전에 드라마를 _.|寝る前にドラマを*見ます*。|내일 봐요 は「また明日」。
+들어요|聞きます||무슨 음악 _?|どんな音楽*聞きますか*？|基本形は 듣다。
+읽어요|読みます||지하철에서 책을 _.|地下鉄で本を*読みます*。|発音は「イルゴヨ」。
+써요|書きます、使います||매일 일기를 _.|毎日日記を*書きます*。|쓰다 は書く、使う、かぶる。
+말해|言って||솔직하게 _ 줘.|正直に*言って*。|
+알아요|知っています||그 노래 _?|その歌、*知っていますか*？|
+몰라요|知りません、わかりません||저도 잘 _.|私もよく*わかりません*。|基本形は 모르다。
+있어요|あります、います||남는 자리 _?|空いてる席*ありますか*？|人にも物にも使える。
+없어요|ありません、いません||돈이 하나도 _.|お金が全然*ありません*。|発音は「オプソヨ」。
+해요|します||주말에는 요리를 _.|週末は料理を*します*。|基本形は 하다。
+만나요|会います||여섯 시에 역 앞에서 _.|6時に駅前で*会いましょう*。|「〜に会う」は 을/를 만나다。
+기다려|待って||조금만 _.|ちょっと*待って*。|
+사요|買います||옷은 인터넷에서 _.|服はネットで*買います*。|発音が 살아요 と違うので注意。
+팔아요|売っています||이거 어디서 _?|これどこで*売っていますか*？|基本形は 팔다。
+타요|乗ります||매일 자전거를 _.|毎日自転車に*乗ります*。|助詞は 을/를。
+앉으세요|座ってください||여기 _.|ここに*座ってください*。|
+일어나|起きて||빨리 _! 늦었어!|早く*起きて*！遅刻だよ！|基本形は 일어나다。
+자요|寝ます||보통 열두 시에 _.|普段12時に*寝ます*。|「おやすみ」は 잘 자요。
+울지|泣か||_ 마.|*泣か*ないで。|基本形は 울다。
+웃어요|笑います||그 사람은 항상 밝게 _.|その人はいつも明るく*笑います*。|
+찾아요|探しています||뭐 _?|何か*お探しですか*？|「見つける」の意味もある。
+잊어버렸어|忘れちゃった||비밀번호를 _.|パスワードを*忘れちゃった*。|
+기억나요|思い出します、覚えています|記憶-|그날이 아직도 _.|あの日のことをまだ*覚えています*。|
+도와|手伝って||저 좀 _ 주세요.|ちょっと*手伝って*ください。|「助けて！」は 도와주세요!
+믿어|信じて||나만 _.|私だけを*信じて*。|基本形は 믿다。
+시작해요|始めます|始作|이제 _!|さあ*始めましょう*！|
+끝났어|終わった||수업 언제 _?|授業いつ*終わった*？|基本形は 끝나다。
+바꿨어|変えた||머리 스타일 _?|髪型*変えた*？|基本形は 바꾸다。
+열어|開けて||문 좀 _ 줘.|ドア*開けて*。|閉めるは 닫다。
+보내|送って||사진 _ 줘.|写真*送って*。|
+재미있어요|面白いです||한국어 공부가 _.|韓国語の勉強が*面白いです*。|
+같아요|同じです、〜みたいです||우리는 나이가 _.|私たちは年が*同じです*。|것 같아요 は「〜だと思います」。
+달라요|違います||생각이 서로 _.|考えがお互い*違います*。|基本形は 다르다。
+필요해요|必要です|必要|시간이 더 _.|時間がもっと*必要です*。|`}];
+// 動画: L = [開始秒, 終了秒, 韓国語, 日本語訳, ポイント]
+const VIDEOS=[{"a": "#e0446e", "b": "#7a2fb8", "h": "오늘부터 여자친구 1", "id": "QxVW4unY1gU", "t": "今日から彼女 第1話", "d": "「私の彼女があなた？」大学の授業で模擬カップルになった二人", "c": "RED Q", "k": "ドラマ", "l": 3, "s": 513, "L": [[7, 17, "학기 첫 수업, 첫 시간 아무도 없는 강의실에 들어와 맨 앞에 앉는 게 좋다.", "学期最初の授業、最初の時間。誰もいない教室に入って、いちばん前に座るのが好きだ。", "-는 게 좋다 は「〜するのが好きだ／いい」。"], [17, 22.4, "이번 수업도 무사히 세이프!", "今回の授業も無事セーフ！"], [30, 39, "안녕하세요. 성과 사랑 신청해주신 학생분들, 반갑습니다. 사랑하고 사랑받는 것.", "こんにちは。「性と愛」を申請してくれた学生のみなさん、ようこそ。愛し、愛されること。"], [39, 46, "한 사람의 인생에서 매우 중요한 일이죠. 행복을 위해선 반드시 필요한 것이기도 하구요.", "人の一生でとても大切なことですよね。幸せのためには絶対に必要なことでもあります。", "-기 위해선 は「〜するためには」。위해서는 の縮約。"], [46, 55, "사랑을 하기 위해선 뭐가 가장 선행되어야 할까요? 사랑을 받을 만한 대상?", "愛するためには、まず何が必要でしょうか。愛されるのにふさわしい相手？"], [55, 68, "운명적인 분위기? 아닙니다. 사랑을 하기 위해선, 일단 자신이 먼저 누구인지 제대로 알고 사랑을 할 준비가 되어 있어야 합니다.", "運命的な雰囲気？違います。愛するためには、まず自分が誰なのかをきちんと知り、愛する準備ができていなければなりません。", "-아/어 있어야 합니다 は「〜していなければなりません」。"], [68, 82, "음... 이번 수업에서는 우리가 살면서 겪어야 되는 사랑과 성, 그리고 연애와 결혼에 대해 다각적인 접근으로 지식을 습득할 수 있도록 할 겁니다.", "うーん…この授業では、私たちが生きていくうえで経験する愛と性、そして恋愛と結婚について、いろいろな角度から知識を身につけてもらいます。"], [82, 94, "실습은, 모두 다 아시죠? 두 사람씩 짝을 지어 모의커플이 되어 과제를 수행하는 건데요, 일단 오늘은 커플을 먼저 정하도록 할게요.", "実習は、みなさんご存じですよね？二人ずつペアを組んで模擬カップルになり、課題をこなすんですが、今日はまずカップルを決めましょう。", "짝을 짓다 は「ペアを組む」。"], [94, 109, "제가 나눠드리는 이 쪽지에 자신의 이름과 성정체성과 지향성 등에 대해 쓰고, 이 통에 넣으시면 제가 이 중에서 랜덤으로 2개씩 뽑아 짝을 짓겠습니다.", "お配りするこの紙に、自分の名前、性自認や性的指向などを書いてこの箱に入れてもらえれば、私がランダムに2枚ずつ引いてペアを決めます。"], [109, 113.6, "자 그럼 시작할까요?", "さあ、では始めましょうか。"], [123, 134.4, "이성커플은 물론 여여, 남남 또는 알 수 없는 정체성의 사람들끼리 될 수도 있습니다.", "異性カップルはもちろん、女性同士、男性同士、またはまだわからないという人同士になることもあります。"], [144, 150.7, "모두 다 넣었죠? 자, 그럼 시작할게요.", "みんな入れましたね？では始めます。"], [152, 156.4, "19번 3번 16번", "19番、3番、16番。", "番号は漢数詞で読む。십구 번、삼 번、십육 번。"], [164, 171.1, "29번 8번 24번 자, 이제 마지막이네요.", "29番、8番、24番。さあ、これで最後ですね。"], [181, 186.5, "1번 25번 25번, 어딨죠?", "1番、25番。25番、どこですか？"], [196, 204.2, "25번 그렇게, 나는 내 여자친구와 처음으로 마주쳤다.", "25番。こうして私は、私の彼女と初めて出会った。"], [241, 251, "저…안녕하세요 25번이고, 1번이어가지고... 과제 때문에... 잠깐 얘기 좀... 잠깐 카페 가서 얘기할 수 있을까요?", "あの…こんにちは。25番で、1番だったので…課題のことで…ちょっとお話を…カフェに行って話せますか？", "-아/어 가지고 は「〜なので、〜して」。話し言葉でとてもよく使う。"], [251, 259, "카페? 굳이 카페 갈 게 뭐가 있어. 그냥 여기서 해요.", "カフェ？わざわざカフェに行くことないでしょ。ここでしましょう。", "굳이 は「わざわざ、あえて」。"], [259, 266.4, "여기서요? 네. 강의실도 비었고. 여기 앉아요.", "ここでですか？はい。教室も空いてるし。ここに座ってください。"], [267, 270.1, "얼른~", "早く〜"], [291, 300.7, "왜요? 우리 뭐 해야 되는데요? 모의 커플이 되어서, 과제를 해야죠.", "なんでですか？私たち何しなきゃいけないんですか？模擬カップルになって、課題をしないと。", "-아/어야 되다 は「〜しなければならない」。"], [302, 311.9, "커플이요? 그쪽이랑 저랑? 네. 아 죄송해요. 수업 때 뭐 들으셨어요?", "カップル？あなたと私が？はい。あ、すみません。授業で何を聞いてたんですか？"], [312, 314, "안 들었는데. 네?", "聞いてませんけど。え？"], [314, 323, "안 들었다고요. 수업 아... 하. 하긴 아까 계속 주무셨잖아요.", "聞いてないって言ったんです。授業…あ、は。まあ、さっきずっと寝てましたもんね。", "-(으)ㄴ/는다고요 は「〜だってば」。言い直すときの形。"], [323, 327, "아, 그게 아니라... 맞아요.", "あ、そうじゃなくて…そうです。"], [327, 335, "수업 안 듣고 잠만 잤어요 교양이잖아요. 그냥 출석만 해도 학점은 따겠죠. 그럼 점수 안 나올 텐데...", "授業は聞かずに寝てました。教養科目だし、出席さえすれば単位は取れるでしょ。でもそれじゃ点数が出ないと思いますけど…", "학점을 따다 は「単位を取る」。"], [335, 339, "그럼 대충하면 되잖아요? 어떻게요?", "じゃあ適当にやればいいじゃないですか。どうやってですか？"], [339, 348, "우리 같이 실습하고 레포트도 써야 되는데 그런 거야~ 그냥 맞춰서 쓰면 되죠. 뭐 굳이 만나서...", "一緒に実習してレポートも書かなきゃいけないんですけど。そんなの、適当に合わせて書けばいいんですよ。わざわざ会わなくても…", "대충 は「適当に、ざっと」。"], [348, 351, "알았어요. 그럼 그렇게 쓸게요.", "わかりました。じゃあそう書きますね。"], [351, 360, "‘나는 만나자마자 차였다.’ ‘소통을 거부했다’ ‘만나지 말아야 할 사람을 만났으며, 앞으로의 관계는 불가능했다’ 뭐라구요?", "「私は会ってすぐに振られた」「コミュニケーションを拒まれた」「会うべきでない人に会い、今後の関係は不可能だった」。何ですって？", "-자마자 は「〜するとすぐに」。차이다 は「振られる」。"], [360, 369, "사실이잖아요. 아니 커뮤니케이션 과제인데, 커뮤니케이션이 돼야지. 아니면 과제를 못 하잖아요.", "事実じゃないですか。コミュニケーションの課題なのに、コミュニケーションが取れないと。じゃないと課題ができないでしょう。"], [369, 377.4, "그래서 제가 뭘 해야 되는데요? 앞으로의 계획을 짜야죠!", "それで私は何をすればいいんですか？これからの計画を立てないと！"], [379, 390, "- 이게 뭐예요? - 어..어? 잠깐만요! 이건 제가 혼자 짠 거고. 같이 다시 짜시면... 하! 이게 다예요?", "これ何ですか？え、ちょっと待って！それは私が一人で考えたもので、一緒に組み直せば…は！これだけですか？"], [390, 393, "네.", "はい。"], [393, 403, "뭐, 금방 끝나겠네 저는 딱히 바라는 거 없어요. 그냥 이것만 하고 끝내죠. 좋아요. 두 번이면 끝나겠네.", "まあ、すぐ終わりそうですね。私は特に希望はありません。これだけやって終わりにしましょう。いいですね。2回で終わりそう。"], [403, 412, "어... 맛집 가서 사진 찍고, 집에서 밥 먹고, 영화 보고. 근데, 진짜 이게 다예요? 애인 생기면 집에 데려다주는 거?", "えっと…おいしい店に行って写真を撮って、家でごはんを食べて、映画を見て。でも、本当にこれだけ？恋人ができたら家まで送ること？", "데려다주다 は「送っていく」。"], [412, 417.0, "네. 그런데요? 희람씨.", "はい。そうですけど？ヒラムさん。"], [423, 428.5, "연애 해본 적 있어요? 아뇨.", "恋愛したことありますか？いいえ。", "-아/어 본 적 있어요? は「〜したことありますか」。"], [434, 446.0, "어디 가세요? 집이요. 회의 끝난 거 아니에요? 또 할 말 있음 카톡해요. 어! 잠깐만요!", "どこ行くんですか？家です。打ち合わせ、終わったんじゃないんですか？また話があったらカトクしてください。あ！ちょっと待って！"], [447, 455.4, "미안해요. 제가 그쪽 번호를 몰라가지구... 폰 줘봐요.", "ごめんなさい。番号を知らなくて…スマホ貸してください。"], [465, 468.1, "됐죠?", "これでいいですよね？"]]},
+{"a": "#5b3fd6", "b": "#c0338f", "h": "오늘부터 여자친구 2", "id": "T1C7zXYq65k", "t": "今日から彼女 第2話", "d": "課題のデートで、彼女が他の人といい感じに…", "c": "RED Q", "k": "ドラマ", "l": 2, "s": 490, "L": [[34, 37.6, "연락 왔다!", "連絡来た！"], [52, 58.5, "와... 연락 한번 하기 진짜 힘드네.", "わあ…連絡一つ取るのも本当に大変だな。", "-기 힘들다 は「〜するのが大変だ」。"], [91, 99.8, "와 진짜 제멋대로다. 자기가 오라 그러면 내가 갈 줄 아나?", "うわ、本当に自分勝手。自分が来いって言えば私が行くと思ってるの？", "제멋대로 は「自分勝手に」。-(으)ㄹ 줄 알다 は「〜すると思う」。"], [103, 107.4, "여기가... 맛집?", "ここが…おいしい店？"], [181, 187.9, "잘 찾아왔네요? 근데, 여기가 맛집이에요?", "ちゃんと来られましたね。でも、ここがおいしい店なんですか？", "잘 찾아오다 は「迷わず来る」。"], [194, 196, "그거 마셔요.", "それ、飲んでください。"], [196, 201.5, "저 술 잘 안 하는데 재미없어", "私、お酒あまり飲まないんですけど。つまんない。"], [217, 225.0, "뭐해요? 아니, 뭐 하시는 거예요? 사진 찍자면서요.", "何してるんですか？いや、何なさってるんですか。写真撮ろうって言ったじゃないですか。", "-자면서요 は「〜しようって言ったじゃないですか」。"], [235, 238, "과제 완료! 네?", "課題完了！え？"], [238, 246, "같이 맛집 가서 사진 찍기 이제 됐죠? 가서 놀아요.", "一緒においしい店に行って写真を撮る。もういいでしょ？遊んできてください。"], [246, 254.0, "저 춤 못 추는데 못 추는 게 어딨어 일어나요. 얼른", "私、踊れないんですけど。踊れない人なんていないよ。立って、早く。", "-는 게 어딨어 は「〜なんてあるわけない」。強く打ち消す言い方。"], [400, 406.1, "(잠깐만) 술 잘 안 마신다면서요?", "（ちょっと待って）お酒あまり飲まないって言ってませんでした？", "-ㄴ/는다면서요? は「〜だって言ってませんでした？」。"], [407, 413.3, "상관없잖아요. 이걸 다 마신 거예요?", "関係ないでしょ。これ全部飲んだんですか？", "상관없다 は「関係ない、かまわない」。"], [414, 420, "잘 안 마시는 거지. 못 마시는 거 아닌데 뭐해?", "あまり飲まないだけ。飲めないわけじゃないし。何してるの？", "-(으)ㄴ/는 거지 で「〜なだけだよ」。"], [420, 429, "더 놀자 어, 이따가. 이따 갈게 뭘, 이따가야 술도 다 마셨네 내가 한잔 살게 아 쫌. 이따 간다고.", "もっと遊ぼう。うん、あとで。あとで行く。何があとでよ。お酒も全部飲んでるね、私が一杯おごるよ。もう、ちょっと。あとで行くってば。", "내가 살게 は「私がおごるよ」。"], [429, 433, "뭐야 아깐 적극적이더니 아 미안.", "何よ、さっきは積極的だったのに。あ、ごめん。", "-더니 は「〜だったのに（今は違う）」。"], [433, 438.5, "일로 와 둘이 무슨 사이예요?", "こっち来て。二人はどういう関係なんですか？", "무슨 사이예요? は「どういう関係ですか」。"], [443, 447.2, "제 여자친군데요.", "私の彼女ですけど。", "-ㄴ데요 で言い切ると、やわらかいけれど譲らない響きになる。"]]},
+{"a": "#1f7a8c", "b": "#3d3aa8", "h": "INTP 꼬시기", "id": "yPfHFsJjrM8", "t": "INTPを口説く 第2話", "d": "グループワークから始まる先輩と後輩の夜", "c": "RED Q", "k": "ドラマ", "l": 3, "s": 555, "L": [[14, 17.8, "이게 뭘까요?", "これは何でしょう？"], [27, 35, "아 진짜 죽일까 아니 진짜 장난하나 이건 아니지 않아요?", "もう本当に怒った。いや、冗談でしょ。これはないと思いませんか？", "장난하나 は「ふざけてるのか」。強い言い方。"], [35, 44.0, "그렇긴 한데 그래도 일단 보냈... 여보세요? 이아림님이세요?", "そうだけど、とりあえず送っ…もしもし？イ・アリムさんですか？", "여보세요 は電話の「もしもし」。"], [44, 49, "저 팀플 조원 채수인인데요 보내주신 거 자료 조사 파일인가요?", "グループワークで一緒のチェ・スインですけど、送ってくださったの、資料調査のファイルですか？", "팀플 は 팀 플레이 から。大学の「グループワーク」。"], [49, 57, "저, 수인님 저희 그냥 오늘 회의도 안 나오셨으면 자료 조사라도 성실하게 해주셨어야죠 나무위키에서 긁어온 거 붙이기만 하셨던데요?", "あの、スインさん。今日は打ち合わせにも来なかったんだから、せめて資料調査くらいちゃんとしてくれないと。ナムウィキからコピペしただけでしたけど？", "나무위키 は韓国で有名なウィキサイト。"], [57, 58, "네?", "え？"], [58, 67.5, "아니요 그런 게 아니라 왜요? 이런 식이시면 저 그냥 팀 나간다고요", "いえ、そういうことじゃなくて…なんでですか？こういう感じなら、私もうグループ抜けますけど。"], [71, 79, "오히려 좋네요 어차피 큰 도움 안 될 것 같았는데 먼저 나간다고 해 주시니 잘 됐잖아요", "むしろいいですね。どうせあまり助けにならなそうだったし、先に抜けると言ってくれてよかったです。", "오히려 좋아 は「むしろいい」。流行語としても定番。"], [79, 85.7, "그럼 그렇게 알고 끊을게요 마저 할까요?", "ではそういうことで切りますね。続きやりましょうか？", "마저 は「残りも、最後まで」。"], [91, 94, "아 언니 진짜 뭐예요?", "先輩、本当に何なんですか？", "언니 は女性が年上の女性を呼ぶことば。実の姉以外にも使う。"], [94, 102, "아 진짜 멋있어 완전 짱 둘이서 하기 좀 많은 양이긴 한데 이왕 이렇게 된 거", "本当にかっこいい、最高！二人でやるにはちょっと多いけど、こうなった以上は", "이왕 이렇게 된 거 は「どうせこうなったんだから」。"], [102, 109.4, "둘이서 잘 해봐요 네 언니 제가 진짜 잘 할게요", "二人で頑張りましょう。はい先輩、私本当に頑張ります。"], [136, 146, "언니, 이제 됐어요 그만 봐요 제출하기 전에 한 번만 더 확인하고 은근슬쩍 반말 하시네요", "先輩、もう大丈夫です。もう見なくていいですよ。提出する前にもう一度だけ確認して…さりげなくタメ口ですね。", "은근슬쩍 は「さりげなく、しれっと」。반말 は「タメ口」。"], [146, 151, "어, 미안해요 그냥 반말 하시면 안 돼요?", "あ、ごめんなさい。もうタメ口じゃだめですか？", "-(으)면 안 돼요? は「〜しちゃだめですか」。"], [151, 160.0, "전 언니가 반말해 주는 게 좋은데 어, 그래 너도 말 놔 그럼", "私は先輩がタメ口で話してくれるほうがいいです。あ、そう？じゃあ、そっちも敬語やめて。", "말 놓다 は「敬語をやめる」。"], [176, 181, "이대로 내면 되겠다 나이스 고생했어 언니 볼래?", "このまま出せばいいね。ナイス、お疲れ！先輩、見る？", "고생했어 は「お疲れさま」。"], [181, 184, "응", "うん。"], [201, 207.3, "나도 하나 줘봐 근데 지금 몇 시지?", "私にも一つちょうだい。ところで今何時だろう？"], [216, 220.8, "지금? 아 망했네 왜?", "今？あ、やばい。どうしたの？", "망했다 は「終わった、やらかした」。"], [226, 234.4, "나 막차 시간 놓쳤어 택시비 4만원 넘을 텐데 아 진짜?", "私、終電逃しちゃった。タクシー代4万ウォン超えるのに。え、本当？", "막차 は「終電、終バス」。"], [236, 243, "그러면 우리 학과 연습실에 간이침대 있거든?", "それなら、うちの学科の練習室に簡易ベッドがあるんだけど。", "-거든 は理由や前置きを伝える「〜なんだけどね」。"], [243, 251.8, "밤에 아무도 안 오기도 하고 그래서 말인데 같이 자고 갈래?", "夜は誰も来ないし、だから言うんだけど、一緒に泊まっていく？", "자고 갈래? は「泊まっていく？」。"], [288, 293, "우리 오늘 좀 잘한 거 같지? 그렇지?", "私たち、今日けっこううまくやったよね？でしょ？"], [293, 301.6, "잘하긴 했는데 아까 결론 부분 내용 좀 추가할 걸 그랬나?", "うまくいったけど、さっきの結論のところ、もう少し内容を足せばよかったかな？", "-(으)ㄹ 걸 그랬나 は「〜すればよかったかな」。"], [303, 310.6, "교양이니까 괜찮잖아 그렇긴 한데 장학금 놓칠까 봐", "教養科目だし大丈夫でしょ。そうだけど、奨学金を逃しそうで。", "-(으)ㄹ까 봐 は「〜しそうで（心配）」。"], [316, 324.0, "너야말로 엄청 열심히 하던데? 언니가 마음에 들어서?", "そっちこそ、すごく頑張ってたけど？先輩が気に入ったから？", "마음에 들다 は「気に入る」。"], [340, 345.0, "그래서 아까 왜 늦었어?", "それで、さっきはなんで遅れたの？"], [345, 353, "아 맞다 늦어서 진짜 미안해 아침에 오디션 보고 왔는데", "あ、そうだ。遅れて本当にごめん。朝オーディションを受けてきたんだけど"], [353, 363.5, "생각보다 너무 늦어져 가지고 오디션? 드라마 같은 거? 뭐 그냥 작은 단역?", "思ったよりすごく遅くなっちゃって。オーディション？ドラマとか？まあ、ただの小さい端役？"], [365, 369, "혹시 나 얼마나 늦었어?", "もしかして私、どのくらい遅れた？", "혹시 は「もしかして」。質問をやわらかくする。"], [369, 377, "삼십 분 나 그냥 갈 뻔했잖아 옷도 못 갈아입고 급하게 온 건데", "30分。私、帰るところだったよ。着替えもできずに急いで来たのに。", "-(으)ㄹ 뻔했다 は「〜するところだった」。"], [377, 386, "그래도 진짜 많이 기다렸겠다 이미 다 까먹었어 괜찮아 늦게 온 애가", "それでもすごく待ったよね。もう全部忘れたよ、大丈夫。遅れて来た子が"], [386, 395.3, "이상한 교복 입고 가발 떨어뜨리고 이상한 애라고 생각했겠다 그치?", "変な制服を着て、かつら落として、変な子だと思ったでしょ？", "가발 は「かつら」。"], [396, 401.2, "별로 솔직히 좀 예쁘던데?", "別に。正直ちょっときれいだったけど？", "별로 は単独で「別に、そうでもない」。"], [410, 415.7, "언니 플러팅이야? 뭐래 갑자기?", "先輩、口説いてるの？何言ってるの、急に？", "뭐래 は「何言ってるの」。照れ隠しにも使う。"], [421, 426, "이제 자자 어? 왜, 왜 딴 말해?", "もう寝よう。え？なんで話をそらすの？", "딴 말 하다 は「話をそらす」。"], [426, 429.3, "나 잔다", "私、寝るね。"], [483, 488.2, "뭐하냐? 예쁜 얼굴 구경?", "何してるの？きれいな顔の見物？"], [498, 501, "내 핸드폰 어딨지?", "私のスマホどこだろう？"], [501, 506.9, "여기 땡큐 어떡해 나 수업 늦었어", "ここ。サンキュー。どうしよう、授業に遅れた！"], [511, 519.6, "수인아 나 재워줘서 고마워 나 미안한데 먼저 가볼게 잘 가", "スイン、泊めてくれてありがとう。ごめんだけど、先に行くね。バイバイ。", "먼저 가 볼게 は「お先に失礼するね」。"]]},
+{"a": "#c8322f", "b": "#8a1f4a", "h": "제주도 크리스마스", "id": "g7N1aYSBhQs", "t": "済州島クリスマスデート", "d": "日韓カップルのゆるい日常会話", "c": "YUKA-CHANNEL", "k": "Vlog", "l": 2, "s": 379, "L": [[7, 17, "코트에 먼지가 너무 많네요 ㅎ 죄송해용 ㅎ 하잇 여러분 안녕하세요 오늘은! 크리스마스 이브예요 ~", "コートにほこりがすごい（笑）すみません。ハイ、みなさんこんにちは。こんにちは。今日は！クリスマスイブです〜"], [17, 23, "제주도에서 지금 계절에 사실 좀 끝나가긴 하지만 동백꽃??동백나무?", "済州島では今、季節的には実は少し終わりかけですが、椿の花？椿の木？", "끝나 가다 は「終わりかける」。-긴 하지만 は「〜ではあるけれど」。"], [23, 30, "가 유명한 곳이 있어서 거기가 지금 예쁠 거 같아서 오늘은 사진 찍으러 갔다 올 거예요 ~", "で有名な場所があって、今きれいそうなので、今日は写真を撮りに行ってきます〜", "-(으)러 갔다 오다 は「〜しに行ってくる」。"], [30, 37, "거기는 크리스마스랑 잘 어울리는 장소예요 제주에서는 거기서 영상 찍을 수 있으면 찍고 올게요!", "そこはクリスマスにぴったりの場所なんです、済州では。そこで動画が撮れたら撮ってきますね！", "(이)랑 잘 어울리다 は「〜とよく合う」。"], [37, 45, "여러분도 (늦었지만)해피 크리스마스~! 메리 크리스마스 여러분 보셨나요? 저희는 그 후에 계속 퀸 노래 듣고 있답니다 ㅎㅎ", "みなさんも（遅れましたが）ハッピークリスマス〜！メリークリスマス。みなさん見ましたか？私たちはあれからずっとクイーンの曲を聞いてます（笑）"], [45, 56, "지금은 남원 위미리라는 곳에 가기 전에 좀 점심 먹고 갈까 해서 인스타에서 검색해 가지고 맛있어 보이는 오무라이스?", "今は南元の為美里という所に行く前に、お昼を食べて行こうかと思って、インスタで検索しておいしそうなオムライス？", "-(으)ㄹ까 해서 は「〜しようかと思って」。"], [56, 63.2, "그거랑 고기를 맛있게 하는 집에 다녀올까 해요", "それと、お肉がおいしいお店に行ってこようと思います。"], [65, 75, "그리고! 승짱한테 사실은 (사실 지금 승짱이 가게에 자리가 있는지 확인 하고 있어서 여기에 없어요 ) 비밀로 크리스마스 선물을 준비 했는데 오늘이나 내일 중에 주려고 해요 ㅎㅎ", "それから！スンちゃんには実は（今スンちゃんはお店の席があるか確認していてここにいません）内緒でクリスマスプレゼントを用意していて、今日か明日のうちに渡すつもりです（笑）", "비밀로 は「内緒で」。"], [75, 85, "그 승짱이 좋아하는 힙합 브랜드?인데 거기서 양털 자켓?을 샀어요 그걸 저녁에 주려구용", "スンちゃんが好きなヒップホップブランド？のボアジャケット？を買いました。それを夕方にあげるつもりです。"], [85, 87, "반응이 어떨까?", "反応はどうかな？"], [87, 96.3, "기대해주세요 ㅎㅎ 오늘 점심 먹기로 한 카페예요 여기는 어디예요?", "お楽しみに（笑）今日お昼を食べることにしたカフェです。ここはどこですか？", "-기로 하다 は「〜することにする」。"], [97, 105, "여기는 테이블앤 데스크 여기 좀 앞에 사람이 기다리고 있어서", "ここはテーブル＆デスク。ここ、少し前に待っている人がいて"], [105, 111, "이름 쓰고 우리도 기다리는 중입니다 안에 가서 또 찍을게요!", "名前を書いて私たちも待っているところです。中に入ったらまた撮りますね！", "-는 중이다 は「〜しているところだ」。"], [111, 114.6, "아까 유카가", "さっきユカが"], [120, 131, "피클 2개 먹어버려서 ㅋㅋㅋ 배가 너무 고파서 ㅋㅋ 피클이라도 ㅋㅋ 못 기다렸어 ㅋㅋ 음식이 나올 때까지 조금 시간 걸려서", "ピクルスを2個食べちゃって（笑）おなかがすきすぎて（笑）ピクルスだけでも（笑）待てなかった（笑）料理が出てくるまで少し時間がかかって", "-(이)라도 は「〜だけでも、せめて〜でも」。"], [131, 140, "먹었어 이 피클 ㅋㅋㅋ 3개밖에 없잖아 ㅋㅋ 근데 안 먹은 척하려고 예쁘게 또 정리했어 ㅎㅎ", "食べちゃった、このピクルス（笑）3個しかないじゃん（笑）でも食べてないふりをしようと、きれいに並べ直したの（笑）", "-(으)ㄴ 척하다 は「〜したふりをする」。"], [140, 149, "올해 크리스마스는 정말 너무 따뜻해서 뭔가 겨울 아닌 가을 느낌 나요 웅 겨울 끝나서 가을 된 느낌?", "今年のクリスマスは本当に暖かすぎて、なんだか冬じゃなくて秋の感じがします。うん、冬が終わって秋になった感じ？", "-(으)ㄴ/는 느낌이 나다 は「〜な感じがする」。"], [149, 158, "유카 생각하는 중 ㅋㅋㅋ 오늘은 12도예요 ㅎ 에! 겨울 끝나고 가을은....ㅋㅋ 이건 강적이구나...ㅋㅋㅋ", "ユカ、考え中（笑）今日は12度です。え！冬が終わって秋は…（笑）これは強敵だな…（笑）"], [158, 165, "이건 강적이구나 (승짱 외웠어 ㅋㅋㅋ) 12-14도 사이 왔다갔다 해요 요새는 12월24일이지만", "これは強敵だな（スンちゃん、覚えた（笑））最近は12〜14度を行ったり来たりしています。12月24日なのに。", "왔다 갔다 하다 は「行ったり来たりする」。"], [165, 174, "올해도 곧 끝나는데 작년에는 눈이 온 거 같은데 웅 맞아 눈 왔던 거 같아 작년은 많이 추웠던 기억이 나요", "今年ももうすぐ終わりますが、去年は雪が降った気がする。うん、そう、雪降ったと思う。去年はすごく寒かった記憶があります。", "-던 기억이 나다 は「〜だった記憶がある」。"], [174, 180, "여러분 이 니트는 바코부부/바코쇼텐 거 입니다 ㅎㅎㅎ 제대로 홍보하네 ㅎㅎㅎ 아 그 옷이야?", "みなさん、このニットはバコ夫婦／バコ商店のものです（笑）しっかり宣伝するね（笑）あ、その服？"], [180, 192, "웅 웅 왜 그렇게 소심하게 예쁜ㅋㅋ 소심하게 예쁜 ㅋㅋ 고마워 ㅎ 그럼 밥 나오면 또 찍을게요 ~!", "うんうん。なんでそんなに控えめにかわいいの（笑）控えめにかわいい（笑）ありがとう。じゃあごはんが来たらまた撮りますね〜！", "소심하다 は「気が小さい、控えめだ」。"], [192, 197.5, "갑자기 아메리칸 제스쳐 ㅋㅋㅋ", "急にアメリカンなジェスチャー（笑）"], [216, 217, "잘 먹겠습니다~~!", "いただきます〜〜！"], [217, 225.2, "맛있게 먹어 냠냠 고기를 와사비랑 먹어도 맛있겠지? ㅎ", "おいしく食べてね。もぐもぐ。お肉はわさびと食べてもおいしいよね？", "맛있게 먹어 は「どうぞ召し上がれ」にあたる一言。"], [229, 233.8, "음~ 봤다 봤어 ㅋㅋㅋ", "んん〜。見た見た（笑）"], [240, 247.8, "무한 먹방 ㅋㅋㅋㅋ 맛있어 아! 좀 너무 비비지 마", "無限モッパン（笑）おいしい。あ！ちょっと混ぜすぎないで。", "너무 -지 마 は「〜しすぎないで」。"], [249, 254.5, "들켰어 ㅋㅋㅋ 표정 무엇 ㅋㅋ", "バレた（笑）その表情は何（笑）", "들키다 は「バレる、見つかる」。"], [261, 268, "먹을 때가 제일 행복합니다 물개 박수 ㅋ 하잇! 여기가 위미리에 있는", "食べてる時がいちばん幸せです。アシカ拍手（笑）ハイ！ここが為美里にある", "물개 박수 は「アシカのような大きな拍手」。"], [268, 275, "동백수목원입니다 이렇게 많이 꽃이 떨어져 있어서 예뻐요", "椿の樹木園です。こんなにたくさん花が落ちていてきれいです。"], [275, 280.5, "사진이 예쁘게 나올 거 같아요", "写真がきれいに撮れそうです。", "사진이 잘 나오다 は「写真がきれいに撮れる」。"], [301, 305.0, "승짱 어디~게요", "スンちゃん、ど〜こだ？"], [316, 323.6, "근데 너무 사람 많아요 ㅎㅎ 메리 크리스마~~스!", "でも人が多すぎます（笑）メリークリスマ〜〜ス！"], [327, 336, "여러분 안녕하세요~~!(다음날입니다 ㅎ) 아까 승짱에게 서프라이즈로 선물 줬는데", "みなさんこんにちは〜〜！（翌日です）さっきスンちゃんにサプライズでプレゼントを渡したんですが"], [336, 343, "그때 승짱 팬티만 입고 있어서 ㅋㅋ 영상 못 찍었답니다 ㅋㅋㅋ 미안해요 ㅋ 이거 선물했어요", "その時スンちゃんがパンツ一丁で（笑）動画は撮れませんでした（笑）ごめんなさい（笑）これをプレゼントしました。", "-답니다 は「〜なんですよ」。やさしく伝える言い方。"], [343, 353, "좋아요 요새 많이 보이는 힙합 브랜드? 메이커? 인데 내가 좋아하는데 하나도 없어서 ㅋㅋ", "いいですよ。最近よく見るヒップホップブランド？メーカー？なんですが、好きなのに一つも持ってなくて（笑）", "하나도 없다 は「一つもない」。"], [353, 362, "맞아맞아 좋아하는데 없어서 어땠나요 너무 좋아요 근데 또 유카가 오면", "そうそう、好きなのに持ってなくて。どうでしたか？すごくうれしいです。でもまたユカが来たら"], [362, 376, "이건 내 게 아니게 될 예감이 들어요 ㅋㅋ 그래서 오늘부터 한 일주일(유카가 일본에 가는 동안) 잘 입겠습니다! ㅋㅋ 그럼 여러분도 해피 홀리데이 보내세요~~!", "これは僕の物じゃなくなる予感がします（笑）だから今日から一週間くらい（ユカが日本に行っている間）大事に着ます！（笑）ではみなさんもハッピーホリデー！", "예감이 들다 は「予感がする」。"], [376, 379, "안녕", "バイバイ"]]},
+{"a": "#3b3b46", "b": "#8a6a3a", "h": "로운 인터뷰", "id": "R0qK6MNjhb8", "t": "ロウン M-terview", "d": "月曜日の乗り切り方からチキンジュースまで", "c": "Marie Claire Korea", "k": "インタビュー", "l": 4, "s": 282, "L": [[10, 12, "음...", "うーん…"], [12, 19, "재미. 재미, 자격지심 재미는 말 그대로 재미있어서 열심히 하고 싶고", "面白さ。面白さと、自分への悔しさ。面白さはそのまま、面白いから一生懸命やりたいし", "말 그대로 は「文字どおり」。"], [19, 28, "더 잘하고 싶은 마음이 들어서 하는 거고요 자격지심은 인정받고 싶은 마음 자격지심을 잘 써서", "もっとうまくなりたいという気持ちでやっていて、悔しさのほうは、認められたいという気持ち。その悔しさをうまく使って", "인정받다 は「認められる」。자격지심 は「引け目、コンプレックス」。"], [28, 35, "어떠한 결핍이나 이유를 타인에게서 찾지 않고 저에게서 찾으면서", "足りない部分や理由を他人ではなく自分の中に探しながら", "-(으)면서 は「〜しながら」。"], [35, 43, "자기검열을 많이 하는 편인 것 같습니다 두 번째 질문! 월요일을 이겨내는 방법을 알려준다면?", "自分をよく振り返って点検するほうだと思います。2つ目の質問！月曜日を乗り切る方法を教えるとしたら？", "-는 편이다 は「〜するほうだ」。"], [43, 45, "월요일이라고 생각하지 마세요!", "月曜日だと思わないでください！", "-(이)라고 생각하다 は「〜だと思う」。"], [45, 54, "오늘은~ 화요일쯤 됐다 근데 목요일까지 가시면 안 돼요! 목요일은 다음날이 금요일이니까 화요일 수요일쯤 됐다 라고 생각하시면 어떠실까요?", "今日は〜火曜日くらいだ、と。でも木曜日まで行っちゃだめですよ！木曜日は次の日が金曜日ですから。火曜か水曜くらいだと思ってみるのはどうでしょう？", "-(으)면 안 돼요 は「〜してはいけません」。"], [54, 60, "진심입니다! 요즘 많이 듣는 음악을 추천해 준다면?", "本気です！最近よく聞く音楽をおすすめするとしたら？"], [60, 65, "제가 정말 듣는 곡만 듣고! 듣는 가수만 들어요, 거의!", "僕は本当に、聞く曲だけ聞くんです！ほとんど決まった歌手しか聞きません。", "듣는 곡만 듣다 は「いつも同じ曲ばかり聞く」。"], [65, 73, "The1975라는 밴드의 음악을 달고 산다고 할 정도로 그분들의 노래를 많이 듣고 있습니다 여러분도 한번 들어보세요!", "The 1975というバンドの音楽を、いつもそばに置いていると言えるくらいよく聞いています。みなさんもぜひ一度聞いてみてください！", "달고 살다 は「（いつも）手放せない」。"], [73, 82, "The1975의 곡 중에서 가장 좋아하는 노래를 꼽기보다는 제가 이 밴드를 처음 알게 된 노래를 말씀드릴게요", "The 1975の曲でいちばん好きな曲は？好きな曲を選ぶというより、このバンドを初めて知った曲をお話ししますね。", "-기보다는 は「〜するというより」。"], [82, 91, "(한 곡만 고르기 어려운...) 그게 조금 더 제 마음이 편할 것 같아서 〈Robbers〉라는 노래가 있어요 답답한 마음이 들 때, 〈Robbers〉를 듣고 있으면", "（一曲だけ選ぶのは難しい…）そのほうが僕も気が楽なので。「Robbers」という曲があるんです。もどかしい気分の時に「Robbers」を聞いていると", "마음이 편하다 は「気が楽だ」。답답하다 は「もどかしい、息苦しい」。"], [91, 102, "해방감을 얻는 듯한 기분이 들어요 〈Robbers〉 듣는 거를 되게 좋아하는 편입니다 다음 작품을 기다리는 팬들에게 보내는 메시지 (반말 모드로)!", "解放されるような気分になるんです。「Robbers」を聞くのがとても好きなほうです。次の作品を待つファンへのメッセージ（タメ口で）！", "되게 は「すごく」。話し言葉の定番。"], [102, 105, "팬분들~ 다음 작품은!", "ファンのみんな〜、次の作品は！"], [105, 111, "기다려준 만큼 신선하고 이면을 많이 볼 수 있는 작품일거야!", "待ってくれた分、新鮮で、いろんな一面をたくさん見られる作品になるよ！", "-(으)ㄴ 만큼 は「〜した分だけ」。"], [111, 122, "기다리는 시간이 절대로 헛되지 않았다! 라고 얘기해줄 수 있을 것 같아 제발 기다려줘~! 좋아하는 영화 한 편을 추천해 준다면?", "待った時間は絶対に無駄じゃなかった！と言えると思う。どうか待っててね〜！好きな映画を一本おすすめするとしたら？", "헛되다 は「無駄だ、むなしい」。제발 は「どうか、お願いだから」。"], [122, 131, "너무 많죠! 좋아하는 영화가 너무 많은데 〈죽은 시인의 사회〉가 떠오르네요 세상에 여러 가지 철학이 있고, 여러 가지 생각이 있고, 여러 가지 사상이 있지만", "多すぎます！好きな映画が多すぎるんですが、「いまを生きる」が思い浮かびますね。世の中にはいろいろな哲学、考え、思想がありますが", "〈죽은 시인의 사회〉は映画「いまを生きる」の韓国題。直訳は「死せる詩人の会」。"], [131, 143, "〈죽은 시인의 사회〉에서 말해주는 용기가 제게는 와닿았고 제게는 되게 큰 울림을 준 영화인 것 같습니다 요즘 꼭 챙겨 다니는 필수템은?", "「いまを生きる」で語られる勇気が僕には響いて、とても大きな感動をくれた映画だと思います。最近いつも持ち歩いている必需品は？", "와닿다 は「心に響く」。필수템 は「必須アイテム」。"], [143, 153, "닭 주스 닭 주스가 뭐냐면요 닭을 갈아서 만든 주스예요 거기에 무려 25g의 단백질이 들어있습니다!", "チキンジュース。チキンジュースとは何かというと、鶏肉をミキサーにかけて作ったジュースです。なんと25gのたんぱく質が入っています！", "-(이)냐면요 は「〜かというとですね」。무려 は「なんと」。"], [153, 161, "요즘은 몸을 키우고 있진 않아요 키우고 있진 않은데... 단백질이 필요할 때, 간단하게 먹을 수 있는!", "最近は体を大きくしているわけではないんですが…たんぱく質が必要な時に手軽に飲める！"], [161, 170, "닭가슴살을 씹어 먹으려면 조금 힘들잖아요 그래서 닭주스 많이 애용하고 있습니다 나의 멘탈을 지키는 휴식 방법은?", "鶏むね肉をかんで食べるのはちょっと大変じゃないですか。だからチキンジュースをよく愛用しています。メンタルを守る休息方法は？", "-잖아요 は「〜じゃないですか」。"], [170, 174, "- 저는 근데... 일하는 게 좋아요!", "僕は…仕事をするのが好きです！"], [174, 182, "일하는 게 좋고 그리고 휴식한다면 여행을 가려고 하는 편인 것 같아요 가까운 근교 가서", "仕事が好きで、休むとしたら旅行に行こうとするほうだと思います。近場に行って", "근교 は「近郊」。"], [182, 189, "맛있는 것 먹고 불멍도 하고 전에는 무언가를 해야 한다는 강박이 있었다면 이제는 그냥", "おいしいものを食べて、たき火をぼーっと眺めたり。前は何かをしなければという強迫観念があったとしたら、今はただ", "불멍 は「たき火をぼーっと眺めること」。"], [189, 196, "생각을 비워내는 게 휴식인 것 같아서 휴식 방법은 '생각을 비운다' 매일 아침 나의 루틴은?", "考えを空っぽにすることが休息だと思うので、休息方法は「考えを空にする」。毎朝のルーティンは？", "비우다 は「空にする」。"], [196, 204, "일단 핸드폰을 꺼내서 시간을 확인합니다 일이 없는 날에는 침대에 2시간 정도 누워있습니다 더 잠이 올 수 있기 때문에", "まずスマホを取って時間を確認します。仕事がない日は、ベッドに2時間くらい横になっています。もっと眠くなるかもしれないので。", "잠이 오다 は「眠くなる」。"], [204, 211, "잠이 오는 걸 기다리기도 하고 운동 가는 시간이 되면 운동을 가기 싫어합니다 가야 하는 걸 알면서...", "眠くなるのを待ったりもして、運動に行く時間になると、行きたくなくなります。行かなきゃいけないのはわかっているのに…", "-기 싫다 は「〜したくない」。"], [211, 221, "운동이 끝나고 닭 주스를 먹고 집에 돌아와서 대본을 본다거나 친구들을 만나서 간단하게 술 한잔을 한다거나 그렇게 휴일을 보내는 편이고요 네! 그러는 편입니다..!", "運動が終わったらチキンジュースを飲んで、家に帰って台本を読んだり、友だちに会って軽く一杯やったり。そんなふうに休日を過ごすほうです。はい！そうなんです！", "술 한잔하다 は「軽く一杯飲む」。-(ㄴ/는)다거나 は「〜したり」。"], [221, 223, "마리끌레르 촬영 소감은?", "マリ・クレール撮影の感想は？", "소감 は「感想」。"], [223, 231, "마리끌레르와 감사하게도 많이 촬영을 했죠 사실 저는 화보 찍을 때, 그렇게 일한다는 생각보다", "ありがたいことに、マリ・クレールとはたくさん撮影してきました。実は僕、グラビアを撮る時は仕事をしているという感覚より", "감사하게도 は「ありがたいことに」。화보 は「グラビア」。"], [231, 238, "'기록한다'는 생각이 많이 들거든요 제 모든 일들이 다 그래요 놀이 같았다!", "「記録している」と感じることが多いんです。僕の仕事は全部そうです。遊びみたいだった！", "놀이 같다 は「遊びみたいだ」。"], [238, 247, "(벌써 마지막 질문) 올해 가장 즐거웠던 기억은? 올해가 벌써 여러분들~ 7월입니다!", "（もう最後の質問）今年いちばん楽しかった思い出は？今年はもうみなさん〜、7月です！"], [247, 249, "시간이 왜 이렇게 빨리 가는지 모르겠어요...", "時間がどうしてこんなに早く過ぎるのかわかりません…", "-는지 모르겠다 は「〜なのかわからない」。"], [249, 257, "지금까지 너무나 즐거운 일들이 많았지만 '순간순간마다 즐기며 살자'라는 생각을 하고 있어서 아직 즐거운 일은 오지 않았다!", "これまでとても楽しいことがたくさんありましたが、「一瞬一瞬を楽しんで生きよう」と思っているので、まだ楽しいことは来ていない！", "즐기다 は「楽しむ」。"], [268, 269, "마리끌레르 8월호!", "マリ・クレール8月号！"], [269, 278.7, "마리끌레르 8월호! 많은 사랑 부탁드리겠습니다 감사합니다! 안녕~!!", "マリ・クレール8月号！たくさん愛してください。ありがとうございます！バイバイ〜！！", "많은 사랑 부탁드립니다 は宣伝の決まり文句「どうぞよろしくお願いします」。"]]},
+{"a": "#1d5fa8", "b": "#0f7f86", "h": "겨울 한강", "id": "9_mw8poOm3Q", "t": "冬の漢江さんぽ", "d": "ゆっくりで聞き取りやすいナレーション", "c": "서울워킹투어", "k": "さんぽ", "l": 3, "s": 322, "L": [[17, 23, "겨울 아침의 한강은 언제나 말수가 적습니다", "冬の朝の漢江は、いつも口数が少ないです。", "말수가 적다 は「口数が少ない」。"], [23, 36.1, "차갑게 식은 공기 위로 강물은 천천히 흐르고 도시는 아직 완전히 깨어나지 않은 얼굴로 강을 바라봅니다", "冷たく冷えた空気の上を川の水はゆっくり流れ、街はまだすっかり目覚めていない顔で川を眺めています。", "바라보다 は「眺める」。"], [54, 63.3, "오늘의 목적지는 망원한강공원에 자리한 스타벅스 망원한강공원점입니다", "今日の目的地は、望遠漢江公園にあるスターバックス望遠漢江公園店です。"], [64, 76.0, "이곳은 서울웨이브아트센터점에 이어 서울시 한강공원에 두 번째로 들어선 특별한 스타벅스입니다", "ここは、ソウルウェーブアートセンター店に続いて、ソウル市の漢江公園で2番目にできた特別なスターバックスです。", "에 이어 は「〜に続いて」。"], [78, 85.1, "육지가 아닌 한강 위에 떠 있는 플로팅 건물", "陸ではなく、漢江の上に浮かぶフローティング建築。", "이/가 아닌 は「〜ではない」。"], [86, 97, "마포인트(Mapoint)는 서울 마포한강공원(망원한강공원) 내 한강 위에 떠 있는 3층 규모의 수상 건물로", "マポイントは、ソウルの麻浦漢江公園（望遠漢江公園）内の漢江に浮かぶ3階建ての水上建築で"], [97, 106.0, "성산대교 낙조와 여의도 야경을 감상할 수 있는 핫플레이스입니다", "城山大橋の夕日と汝矣島の夜景を楽しめるホットスポットです。", "낙조 は「夕日」、야경 は「夜景」。"], [107, 121.3, "스타벅스, 이마트24 등 편의시설이 입점해 있으며 오리보트 및 붕붕이 탑승이 가능해 한강 라면을 즐기기 좋습니다", "スターバックスやイーマート24などの施設が入っていて、アヒルボートやブンブンイにも乗れるので、漢江ラーメンを楽しむのにもぴったりです。", "-기 좋다 は「〜するのにいい」。"], [134, 147.1, "이 매장은 난지한강공원과도 가까워 캠핑을 즐기러 온 사람들.. 산책을 마치고 잠시 쉬어가는 사람들..", "この店は蘭芝漢江公園からも近く、キャンプを楽しみに来た人たち。散歩を終えて少し休んでいく人たち。", "쉬어 가다 は「休んでいく」。"], [148, 157.5, "그리고 한강을 일상처럼 즐기는 동네 사람들로 언제나 붐비는 편입니다", "そして漢江を日常のように楽しむ近所の人たちで、いつもにぎわっています。", "붐비다 は「混み合う、にぎわう」。"], [158, 166.6, "평일이든, 주말이든 사람이 적은 날을 찾기란 쉽지 않습니다", "平日でも週末でも、人の少ない日を見つけるのは簡単ではありません。", "-(이)든 は「〜でも、〜であれ」。"], [167, 178.4, "특히 한강이 정면으로 보이는 창가 자리는 마치 약속이라도 한 듯 늘 누군가의 몫입니다", "特に漢江が正面に見える窓際の席は、まるで約束でもしたかのように、いつも誰かのものです。", "마치 -(으)ㄴ 듯 は「まるで〜したかのように」。"], [182, 192.1, "문을 열고 들어서면 실내에서도 자연스럽게 한강의 풍경이 시야에 들어옵니다", "ドアを開けて中に入ると、室内からも自然と漢江の景色が目に入ってきます。", "시야에 들어오다 は「視界に入る」。"], [204, 214.3, "개점 직후의 이른 시간.. 매장은 아직 한산하고 사람들의 발걸음도 드뭅니다", "開店直後の早い時間。店内はまだ静かで、人の足もまばらです。", "한산하다 は「閑散としている」。"], [217, 227.5, "커피 머신이 내는 낮은 소리와 잔잔한 한강의 흐름만이 공간을 채우고 있습니다", "コーヒーマシンの低い音と、穏やかな漢江の流れだけが空間を満たしています。", "잔잔하다 は「穏やかだ、静かだ」。"], [228, 241.5, "이 시간의 이곳은 오래 머물러도 눈치 보이지 않고 창가 자리에 앉아 강을 바라보기에도 충분히 여유롭습니다", "この時間のここは、長くいても気まずくなく、窓際に座って川を眺めるのにも十分ゆとりがあります。", "눈치 보이다 は「人目が気になる」。韓国らしいことば。"], [245, 254.9, "데이트보다는 혼자만의 시간.. 혹은 조용한 대화를 나누기 좋은 아침..", "デートよりは、一人だけの時間。あるいは静かな会話を交わすのにいい朝。", "대화를 나누다 は「会話を交わす」。"], [256, 267.8, "겨울 오전의 공기와 어우러진 이 고요함은 하루 중에서도 잠깐만 허락된 시간처럼 느껴집니다", "冬の午前の空気と溶け合ったこの静けさは、一日の中でもほんの少しだけ許された時間のように感じられます。", "처럼 느껴지다 は「〜のように感じられる」。"], [270, 278, "조금 시간이 지나면 이곳도 다시 사람들로 채워지겠지만", "もう少しすると、ここもまた人でいっぱいになるでしょうが"], [278, 286.2, "지금만큼은 한강과 커피가 천천히 숨을 고르는 순간입니다", "今だけは、漢江とコーヒーがゆっくり息を整える瞬間です。", "숨을 고르다 は「息を整える」。"], [289, 298.7, "겨울 오전의 한강. 그리고 그 위에 떠 있는 작은 커피 한 잔의 쉼표", "冬の午前の漢江。そしてその上に浮かぶ、小さな一杯のコーヒーの休符。", "쉼표 は「休符、コンマ」。"], [300, 306, "오늘은 이곳에서 잠시 속도를 늦춰봅니다", "今日はここで、少しだけ速度を落としてみます。", "속도를 늦추다 は「速度を落とす」。"], [306, 315, "바쁘게 흘러가던 하루도 이 순간만큼은 한강처럼 천천히 흐르기를 바라며", "忙しく流れていった一日も、この瞬間だけは漢江のようにゆっくり流れることを願って。", "-기를 바라다 は「〜することを願う」。"], [315, 322, "지금까지 함께해주셔서 감사합니다 다음 산책에서 다시 만나요", "ここまでご一緒いただき、ありがとうございました。次の散歩でまたお会いしましょう。"]]}];
+const AUDIO={"talk":[10200,4440,7560,4800,7680,4200,12480,4440,6000,2880,7680,3720,4920,3480,6960,3720,7320,4080,4440,3360,5520,3360,4560,3480,6000,3600,6000,3720,6120,4080,7080,3240,4680,3120,6720,3720,6840,3960,7920,3480,6360,3720,4920,3240,5760,3480,4320,3120,4200,3240,5760,3720,5520,3360,5640,3600,7200,3840,5760,3600,5520,3480,6480,3000,8040,2400,6360,3360,6960,3720,5880,3960,7920,3960,5880,3480,4440,3720,6720,3120],"love":[5760,3480,7320,4200,4920,4200,5520,4320,6360,4200,8160,3480,8640,4200,6480,3840,6840,3240,6720,3480,6240,3360,5280,3600,7560,4320,7440,4080,6840,3960,7200,3720,7440,3480,8160,3600,5760,3720,6960,4560,6120,3480,6120,3600,7080,3480,5280,3720,6840,3480,7200,3360,6240,3480,8160,3840,6840,3480,7800,3720,6600,3720,6240,4200,6600,3360,7440,3960,4680,3360,5880,3240],"food":[8760,4440,5400,3480,6120,4080,4560,2400,5520,2880,6000,3720,6360,3120,5280,3600,5400,3960,5400,3600,5520,4080,5040,3600,5160,4200,6960,4560,5880,3360,8160,4200,5880,3720,7920,3360,5760,3600,6360,3600,5520,3600,8520,3720,6960,3600,7920,3480,5640,3480,7200,3720,7320,3960,7920,3600,5880,3600,7920,4080,4560,3480,6240,3120,8880,3840,6240,3120,6000,3480,13080,4920],"fan":[8520,3720,7200,3480,6840,3480,7080,3480,9720,3720,7680,3120,7200,3360,9000,4440,6960,3480,7920,3360,6480,3720,9240,3720,6240,3960,6120,3240,9120,4560,6360,3840,5400,3360,6360,3480,7080,2880,7920,4080,7560,3840,7560,4320,6840,3000,6600,4560,6000,2640,7680,3600,6720,3600,7560,3240,7080,4080,6000,3600],"shop":[4560,4320,6240,4080,5760,3240,6600,3480,6240,3600,6120,2160,8520,3360,6840,4200,7080,3720,6840,3600,5160,3600,5880,4560,5280,3720,6240,3960,5880,3840,7800,3360,6240,4200,7440,4200,6360,3720,6840,3480,5400,3600,6720,3480,6600,3480,8640,4200,8760,3960,6960,3360,6720,3720,5880,3240],"trip":[5400,3480,7560,3960,5760,3600,6000,3840,5760,3600,6360,2400,8280,3840,7200,4080,5280,3000,5640,3600,5760,3240,7440,3120,6960,4680,6600,3840,6480,3600,6240,3960,7680,3480,7200,3000,6360,3360,6840,3840,6600,3360,7800,3720,7080,3600,5040,3240,5640,3960,6000,4080,5760,3600,7320,3720,8280,3600,4920,2880,6120,3600,5280,3960,7080,4200],"sns":[5280,3600,5040,3360,5760,2520,6720,3960,4920,3600,6360,4320,6720,3720,5520,3960,6600,3960,9840,3000,7320,4080,7800,3480,5040,3000,6120,3600,7680,3480,5760,3600,6600,4200,4440,3480,5640,4200,6600,4320,4560,4440,9360,4800,7440,4200,6480,4200],"work":[7320,4080,6120,3360,7200,4080,6720,3360,7440,3240,6000,3840,4560,3600,8400,3720,8640,4080,7320,3360,5760,3480,6480,2760,6600,3480,5760,3840,6240,3360,6600,3480,6600,3720,7080,4080,7920,4320,7440,5760,7080,4560,5760,4080,5160,3240,8880,4440,4200,3600,4800,3960,7080,3960,7080,3840,6600,3840,6120,4080,6720,3240,7080,3360],"time":[7440,3600,6240,3000,5640,3360,6720,3960,6360,3840,6840,3720,7800,3480,7800,4200,5160,3840,6240,3600,6120,3840,4920,3840,5760,3600,7800,4080,8760,3240,5400,3600,6240,3480,6720,3600,7800,3000,7920,3600,8160,3360,9360,3720,6480,4680,4560,3720],"verb":[5040,3360,5160,3720,5760,3840,8160,4200,7440,3360,5880,3600,7920,3840,5880,3600,6480,3480,4920,3960,5400,4440,5640,3720,6600,3840,6720,3720,8640,3960,5280,3720,7080,3480,5760,3960,6600,3960,5400,4320,7320,3360,6840,3720,4080,4200,8640,3480,4200,3840,7440,5160,6840,4440,6120,3600,4320,3120,5280,4680,6240,4200,5880,4320,5640,3120,5160,3480,8040,4800,6480,3720,6600,4080,6240,4200]};
+</script>
+<script>
+// ハングルを発音の変化まで考えてカタカナにする
+const CHO=[...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'],JUNG=[...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'],JONG=['',...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+const ASP={ㄱ:'ㅋ',ㄷ:'ㅌ',ㅈ:'ㅊ',ㅂ:'ㅍ'},TEN={ㄱ:'ㄲ',ㄷ:'ㄸ',ㅂ:'ㅃ',ㅅ:'ㅆ',ㅈ:'ㅉ'},PAIR={ㄳ:'ㄱㅅ',ㄵ:'ㄴㅈ',ㄶ:'ㄴㅎ',ㄺ:'ㄹㄱ',ㄻ:'ㄹㅁ',ㄼ:'ㄹㅂ',ㄽ:'ㄹㅅ',ㄾ:'ㄹㅌ',ㄿ:'ㄹㅍ',ㅀ:'ㄹㅎ',ㅄ:'ㅂㅅ'},
+ END={ㄲ:'ㄱ',ㅋ:'ㄱ',ㄳ:'ㄱ',ㄺ:'ㄱ',ㅅ:'ㄷ',ㅆ:'ㄷ',ㅈ:'ㄷ',ㅊ:'ㄷ',ㅌ:'ㄷ',ㅎ:'ㄷ',ㅍ:'ㅂ',ㅄ:'ㅂ',ㄿ:'ㅂ',ㄵ:'ㄴ',ㄶ:'ㄴ',ㄼ:'ㄹ',ㄽ:'ㄹ',ㄾ:'ㄹ',ㅀ:'ㄹ',ㄻ:'ㅁ'};
+const EXC={여권:'여꿘',인기:'인끼',맛있:'마싰',멋있:'머싰',맛없:'마덥',꽃잎:'꼰닙',무슨요일:'무슨뇨일'};
+const ROW={'':'アイウエオ',k:'カキクケコ',g:'ガギグゲゴ',n:'ナニヌネノ',t:['タ','ティ','トゥ','テ','ト'],d:['ダ','ディ','ドゥ','デ','ド'],r:'ラリルレロ',m:'マミムメモ',p:'パピプペポ',b:'バビブベボ',s:['サ','シ','ス','セ','ソ'],c:['チャ','チ','チュ','チェ','チョ'],j:['ジャ','ジ','ジュ','ジェ','ジョ'],h:'ハヒフヘホ'},
+ CON={ㄱ:'k',ㄲ:'k',ㅋ:'k',ㄴ:'n',ㄷ:'t',ㄸ:'t',ㅌ:'t',ㄹ:'r',ㅁ:'m',ㅂ:'p',ㅃ:'p',ㅍ:'p',ㅅ:'s',ㅆ:'s',ㅇ:'',ㅈ:'c',ㅉ:'c',ㅊ:'c',ㅎ:'h'},VOI={ㄱ:'g',ㄷ:'d',ㅂ:'b',ㅈ:'j'},
+ V={ㅏ:[0],ㅐ:[3],ㅑ:[0,1],ㅒ:[3,1],ㅓ:[4],ㅔ:[3],ㅕ:[4,1],ㅖ:[3,1],ㅗ:[4],ㅘ:[2,0,'ワ'],ㅙ:[2,0,'ウェ'],ㅚ:[2,0,'ウェ'],ㅛ:[4,1],ㅜ:[2],ㅝ:[2,0,'ウォ'],ㅞ:[2,0,'ウェ'],ㅟ:[2,0,'ウィ'],ㅠ:[2,1],ㅡ:[2],ㅢ:[2,0,'ウィ'],ㅣ:[1]};
+function pron(w){w=w.replace(/(?<=[가-힣\da-zA-Z>〉])의(?=[^가-힣]*$)/,(m,i)=>/(회|거|강|모|주|동|합|정|논)$/.test(w.slice(0,i))&&i<2?'이':'에').replace(/(?<=[가-힣])의/g,'이');for(const k in EXC)w=w.replaceAll(k,EXC[k]);w=w.replace(/([가-힣])(게요|게|거야|거예요|거|수)(?=[가-힣]*)/g,(m,a,b)=>(a.charCodeAt(0)-44032)%28===8&&a!=='일'?a+({게:'께',거:'꺼',수:'쑤'}[b[0]])+b.slice(1):m);
+ const S=[...w].map(c=>{const n=c.charCodeAt(0)-44032;return n<0||n>11171?{x:c}:{c:CHO[n/588|0],v:JUNG[(n%588)/28|0],f:JONG[n%28]}});
+ for(let i=0;i<S.length;i++){const a=S[i],b=S[i+1];if(a.x)continue;if(!b||b.x){a.f=END[a.f]||a.f;continue}let f=a.f;if(!f)continue;const P=PAIR[f],l=P?P[1]:f,h=P?P[0]:'';
+  if(l==='ㅎ'){if(ASP[b.c]){b.c=ASP[b.c];a.f=h;f=h}else if(b.c==='ㅇ'){a.f=h;f=h}else if(b.c==='ㅅ'){b.c='ㅆ';a.f=h;f=h}else if(b.c==='ㄴ'){a.f=h||'ㄴ';f=a.f}if(!f)continue}
+  if(b.c==='ㅎ'){const e=END[l]||l;if(ASP[e]&&!(P&&l==='ㅎ')){b.c=l==='ㅈ'||l==='ㄵ'?'ㅊ':ASP[e];a.f=h;continue}if('ㄴㄹㅁㅇ'.includes(f)){if(f!=='ㅇ'&&!'ㅘㅝㅙㅞ'.includes(b.v)){b.c=f;a.f=''}continue}}
+  if(b.c==='ㅇ'&&f!=='ㅇ'){const Q=PAIR[f];let t=Q?Q[1]:f;if(t==='ㅎ')t=Q?Q[0]:'';if(b.v==='ㅣ'&&t==='ㄷ')t='ㅈ';if(b.v==='ㅣ'&&t==='ㅌ')t='ㅊ';if(Q&&t==='ㅅ')t='ㅆ';b.c=t||'ㅇ';a.f=Q&&Q[1]!=='ㅎ'?Q[0]:'';continue}
+  const e=END[f]||f;if('ㄱㄷㅂ'.includes(e)){if('ㄴㅁㄹ'.includes(b.c)){a.f={ㄱ:'ㅇ',ㄷ:'ㄴ',ㅂ:'ㅁ'}[e];if(b.c==='ㄹ')b.c='ㄴ';continue}if(TEN[b.c])b.c=TEN[b.c]}
+  a.f=e;if(e==='ㄴ'&&b.c==='ㄹ')a.f='ㄹ';if(e==='ㄹ'&&b.c==='ㄴ')b.c='ㄹ';if('ㅁㅇ'.includes(e)&&b.c==='ㄹ')b.c='ㄴ'}return S}
+function kana(w){const S=pron(w);let o='';S.forEach((a,i)=>{if(a.x){o+=/[가-힣]/.test(a.x)?'':a.x;return}const p=S[i-1],vo=p&&(p.x?/[1-57-9]/.test(p.x):!p.f||'ㄴㄹㅁㅇ'.includes(p.f)),r=vo&&VOI[a.c]||CON[a.c],q=ROW[r],[n,y,g]=V[a.v];let t;
+  if(a.v==='ㅢ'&&r!=='')t=q[1];else if(g)t=r===''?g:r==='s'&&g==='ウィ'?'シュィ':(r==='h'?'フ':q[2])+({ワ:'ァ',ウェ:'ェ',ウォ:'ォ',ウィ:'ィ'}[g]);
+  else if(y)t=r===''?['ヤ','','ユ','イェ','ヨ'][n]:'cjs'.includes(r)?({s:['シャ','','シュ','シェ','ショ'],c:ROW.c,j:ROW.j}[r][n]):n===3?q[3]:(r==='t'?'テ':r==='d'?'デ':q[1])+['ャ','','ュ','','ョ'][n];
+  else t=q[n];
+  if((a.c==='ㄲ'||a.c==='ㄸ'||a.c==='ㅃ'||a.c==='ㅆ'||a.c==='ㅉ')&&p&&!p.x&&!p.f)t='ッ'+t;
+  const nx=S[i+1];o+=t+({'':'',ㄱ:nx&&'ㄱㄲㅋ'.includes(nx.c)?'ッ':'ク',ㄴ:'ン',ㄷ:'ッ',ㄹ:'ル',ㅁ:nx&&'ㅁㅂㅃㅍ'.includes(nx.c)?'ン':'ム',ㅂ:nx&&'ㅂㅃㅍ'.includes(nx.c)?'ッ':'プ',ㅇ:'ン'}[a.f]??'')});return o}
+const KFIX={'ㅋㅋㅋ':'クククッ','ㅠㅠ':'ユユ','1위':'イルィ'};
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),DAY=864e5,GAP=[0,1,3,7,14,30,60],esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/DAY)};
+const yomi=w=>KFIX[w]||w.split(' ').map(kana).join(' '),bare=s=>s.normalize('NFC').replace(/[\s.,!?~。、]/g,'');
+const all=TOPICS.flatMap(t=>t.w.trim().split('\n').map((l,i)=>{const[w,m,h,s,k,n]=l.split('|');return{w,m,h,s,k,n,i,t:t.id,r:yomi(w)}}));
+const by=Object.fromEntries(all.map(c=>[c.w,c])),LINES=[{id:'all',kr:'すべてのテーマ',kan:'전체'},...TOPICS],SYL=[...new Set(all.flatMap(c=>[...bare(c.w)]).filter(c=>/[가-힣]/.test(c)))];
+const KEY='ko-station-v1';
+// st.c: 単語ごとの {l:段階,d:復習日,t:時刻,x:まちがえた回数} / st.a: 日ごとの [回答,正解,新しい単語] / st.v: 保存したセリフ / st.s: 設定
+let st={c:{},a:{},v:{},s:{n:10,q:'mix',kn:1,i:'tile',p:1,vj:1,vk:1,vr:'none',vs:1,vh:0,k:'seoul',m:'auto',t:0}};
+const merge=(a,b)=>{if(!b||!b.c)return a;const o={c:{...a.c},a:{...a.a},v:{...a.v},s:(b.s?.t||0)>(a.s.t||0)?{...a.s,...b.s}:a.s};
+ for(const k in b.c)if(!o.c[k]||b.c[k].t>o.c[k].t)o.c[k]=b.c[k];for(const k in b.v||{})if(!o.v[k]||b.v[k].t>o.v[k].t)o.v[k]=b.v[k];
+ for(const k in b.a)o.a[k]=o.a[k]?o.a[k].map((v,i)=>Math.max(v,b.a[k][i]||0)):b.a[k];return o};
+try{st=merge(st,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+let ref=null,busy=false,dirty=false,where='local';
+async function push(){if(!ref)return;if(busy){dirty=true;return}busy=true;
+ try{const s=await ref.get();if(s.metadata?.fromCache)throw 0;if(s.exists)st=merge(st,JSON.parse(s.data().json));await ref.set({json:JSON.stringify(st)});where='cloud'}catch(e){where='local'}
+ busy=false;note();if(dirty){dirty=false;push()}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}push()};
+const note=()=>{$('note').textContent=where==='cloud'?'学習の記録はアカウントに保存され、ほかの端末でも続きから学べます。':'学習の記録はこの端末に保存されます。'};
+const set=(k,v)=>{st.s={...st.s,[k]:['n','kn','p','vj','vk','vs','vh'].includes(k)?+v:v,t:Date.now()};save()};
+(async()=>{try{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
+ ref=db.doc('data/users/'+id+'/progress');const s=await ref.get();if(s.exists)st=merge(st,JSON.parse(s.data().json));if(!s.metadata?.fromCache)where='cloud';note();skin();if(view==='home')home()}catch(e){}})();
+
+// 音声: テーマごとに1つのmp3へつないである。AUDIO[テーマ]は例文、単語の順に並んだバイト数
+const player=new Audio(),pack={};let url='',turn=0;
+const load=t=>pack[t]||(pack[t]=fetch('audio/'+t+'.mp3').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).catch(e=>{delete pack[t];throw e}));
+const told=x=>{for(const e of document.querySelectorAll('.snd'))e.textContent=x};
+async function say(c,kind,rate=1){const me=++turn;player.pause();const slow=setTimeout(()=>told('音声を読み込んでいます。'),400);
+ try{const b=await load(c.t);if(me!==turn)return;const L=AUDIO[c.t],n=c.i*2+(kind==='w'?1:0);let a=0;for(let k=0;k<n;k++)a+=L[k];
+  URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob([b.slice(a,a+L[n])],{type:'audio/mpeg'}));player.src=url;player.playbackRate=rate;await player.play();clearTimeout(slow);told('')}
+ catch(e){clearTimeout(slow);if(me===turn&&e.name!=='AbortError')told(e.name==='NotAllowedError'?'聞くボタンを押してください。':'音声を読み込めませんでした。通信を確認して、もう一度押してください。')}}
+
+const rb=w=>/[가-힣]/.test(w)?`<ruby>${esc(w)}<rt lang="ja">${esc(kana(w))}</rt></ruby>`:esc(w);
+const line=s=>s.split(' ').map(rb).join(' ');
+const mark=k=>esc(k).replace(/\*(.+?)\*/,'<mark>$1</mark>');
+const full=c=>c.s.replace('_',c.w);
+
+// ---- テーマの風景(viewBox 800x340)。色は light-dark(昼, 夜) ----
+let uid=0;
+const F=(a,b)=>`style="fill:light-dark(${a},${b})"`,rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const sky=(id,a,b,c,d)=>`<linearGradient id="${id}" x2="0" y2="1"><stop style="stop-color:light-dark(${a},${c})"/><stop offset="1" style="stop-color:light-dark(${b},${d})"/></linearGradient>`;
+const stars=(n,h,s=7)=>{const r=rnd(s);return Array.from({length:n},(_,i)=>`<circle class="tw" style="fill:light-dark(#0000,#fff);animation-delay:-${(r()*4).toFixed(1)}s" cx="${(r()*800).toFixed()}" cy="${(r()*h).toFixed()}" r="${(.6+r()*1.300).toFixed(1)}"/>`).join('')};
+const cloud=(x,y,s,a='#fff',b='#8f86c9')=>`<g transform="translate(${x} ${y}) scale(${s})"><g style="fill:light-dark(#c4dcf7,#5d549c)"><circle cx="-60" cy="4" r="34"/><circle cx="-18" cy="-18" r="50"/><circle cx="40" cy="-8" r="42"/><circle cx="84" cy="8" r="28"/><rect x="-94" y="4" width="206" height="34" rx="17"/></g><g ${F(a,b)}><circle cx="-54" cy="-6" r="30"/><circle cx="-14" cy="-30" r="46"/><circle cx="40" cy="-20" r="37"/><circle cx="82" cy="-2" r="23"/><rect x="-84" y="-8" width="188" height="30" rx="15"/></g></g>`;
+const pines=(y,h,gap,a,b,seed)=>{const r=rnd(seed);let d=`M0 340V${y}`;for(let x=0;x<=800;x+=gap){const t=h*(.6+r()*.6),b0=y+Math.sin(x/90+seed)*12;d+=`L${x} ${b0}l${gap*.22} ${-t*.38}l${-gap*.08} 0l${gap*.2} ${-t*.32}l${-gap*.07} 0l${gap*.22} ${-t*.4}l${gap*.22} ${t*.4}l${-gap*.07} 0l${gap*.2} ${t*.32}l${-gap*.08} 0z M${x} ${b0}`}
+ let g=`M0 340`;for(let x=0;x<=800;x+=20)g+=`L${x} ${y+Math.sin(x/90+seed)*12-3}`;return`<path ${F(a,b)} d="${d}"/><path ${F(a,b)} d="${g}L800 340z"/>`};
+const wave=(y,a,b,w,t)=>{let d=`M-200 340V${y}`;for(let x=-200;x<1000;x+=w)d+=`q${w/4} -10 ${w/2} 0t${w/2} 0`;return`<path class="wv" style="fill:light-dark(${a},${b});--w:${w}px;animation-duration:${t}s" d="${d}V340z"/>`};
+
+const koto=(x,y,s,mood='hi')=>{const eye=mood==='sad'?'<path d="M-36-2q9-8 18 0M18-2q9-8 18 0" stroke="#2b1712" stroke-width="5" fill="none" stroke-linecap="round"/>':mood==='yay'?'<path d="M-37 2q9-13 18 0M19 2q9-13 18 0" stroke="#2b1712" stroke-width="5" fill="none" stroke-linecap="round"/>':'<g class="bk"><ellipse cx="-27" cy="0" rx="7" ry="9" fill="#2b1712"/><ellipse cx="27" cy="0" rx="7" ry="9" fill="#2b1712"/><circle cx="-24" cy="-4" r="2.600" fill="#fff"/><circle cx="30" cy="-4" r="2.600" fill="#fff"/></g>';
+ return`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-74-34q-22-46 6-56 26-4 40 30zM74-34q22-46-6-56-26-4-40 30z" fill="#b94a1c"/><path d="M-66-42q-12-30 4-36 14 0 22 22zM66-42q12-30-4-36-14 0-22 22z" fill="#fff3e4"/><path d="M-84 6q0-66 84-66t84 66q0 58-84 58T-84 6z" fill="#d9632a"/><path d="M-84 12q4 52 84 52t84-52q-14 16-40 12-12-12-44-12t-44 12q-26 4-40-12z" fill="#fff3e4"/><ellipse cx="-34" cy="-24" rx="13" ry="8" fill="#fff3e4"/><ellipse cx="34" cy="-24" rx="13" ry="8" fill="#fff3e4"/><path d="M-50 8q-4 22 4 36M50 8q4 22-4 36" stroke="#a03c14" stroke-width="9" fill="none" stroke-linecap="round"/>${eye}<path d="M-9 14h18q-2 11-9 11t-9-11z" fill="#2b1712"/><path d="${mood==='sad'?'M-9 40q9-8 18 0':'M-13 31q13 15 26 0'}" stroke="#2b1712" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="-54" cy="26" r="9" fill="#ff8f70" opacity=".55"/><circle cx="54" cy="26" r="9" fill="#ff8f70" opacity=".55"/><path d="M-56-52q4-42 56-42t56 42q-56-16-112 0z" fill="#25365e"/><path d="M-58-50q58-20 116 0l-2 12q-56-18-112 0z" fill="#e8b53c"/><path d="M-46-41q46-14 92 0-8 14-46 14t-46-14z" fill="#18244a"/><circle cy="-72" r="9" fill="#e8b53c"/></g>`};
+const SCENES={
+seoul:{n:'夕焼けのソウル',b:['#ff8a5c','#ffd37a','#3f6fe0'],d:u=>{const r=rnd(33);let a='',w='';for(let x=-6;x<800;x+=38){const h=34+r()*78,y=276-h;a+=`M${x} 300V${y.toFixed()}h33V300z`;for(let k=0;k<2;k++)for(let m=0;m<h/17-1;m++)if(r()>.45)w+=`<rect x="${x+7+k*12}" y="${(y+8+m*15).toFixed()}" width="6" height="7" style="fill:light-dark(#ffe9c4,#ffd98a)"/>`}
+ return`<defs>${sky(u,'#ff8f7a','#ffe3b4','#14133c','#824069')}</defs><rect width="800" height="340" fill="url(#${u})"/>${stars(60,170)}<circle cx="300" cy="140" r="46" ${F('#fff3d2','#ffe9c6')}/><path d="M250 290Q360 170 420 158q60-6 180 132z" ${F('#c25b72','#3b2a60')}/><path d="M90 290q140-90 290-46t420-20v80H90z" ${F('#a94a68','#2c2050')}/><g transform="translate(24 0)" ${F('#7a2f52','#1c1440')}><path d="M414 160l3-54h10l3 54z"/><path d="M402 112q20-12 40 0l-4 14h-32z"/><rect x="408" y="98" width="28" height="8" rx="3"/><path d="M419 98l2-52h2l2 52z"/></g><circle class="tw" cx="446" cy="46" r="3.500" fill="#ff5a5a"/><path d="${a}" ${F('#8a3b60','#1d1643')}/>${w}<rect y="286" width="800" height="54" ${F('#f0a08a','#2a2b63')}/><path d="M250 300h100M270 314h60M420 306h90M560 320h70M120 316h60" stroke-width="3" stroke-linecap="round" style="stroke:light-dark(#fff1d6,#7f79c4)"/><path d="M0 262h800v9H0z" ${F('#5d2547','#0f0b2a')}/>${[40,170,300,430,560,690].map(x=>`<path d="M${x} 270h18v34h-18z" ${F('#5d2547','#0f0b2a')}/>`).join('')}<g class="train"><g>${[0,1,2].map(i=>`<g transform="translate(${i*150} 0)"><rect y="222" width="146" height="40" rx="${i==2?12:5}" ${F('#f7f4ff','#e4def8')}/><rect y="246" width="146" height="8" fill="#2f63d8"/>${[12,44,76,108].map(x=>`<rect x="${x}" y="229" width="24" height="12" rx="3" ${F('#57607f','#ffdf93')}/>`).join('')}</g>`).join('')}</g></g>`}},
+forest:{n:'夜明けの森',b:['#7ac28b','#e9d36b','#3f8f5f'],d:u=>`<defs>${sky(u,'#bfe5d6','#fdf3cf','#071a26','#2b6158')}</defs><rect width="800" height="340" fill="url(#${u})"/>${stars(70,160,11)}<circle cx="470" cy="116" r="44" ${F('#fffbe0','#e8f5e6')}/><circle cx="470" cy="116" r="78" style="fill:light-dark(#fffbe055,#e8f5e61c)"/><path d="M0 230Q110 120 210 190q70-90 180-10 90-70 180 10 100-80 230 20v130H0z" ${F('#a5d1bd','#1b4a4a')}/>${pines(222,70,30,'#74b394','#143b3a',3)}<path d="M0 236q200-22 400 0t400 0v26H0z" style="fill:light-dark(#ffffff66,#9fd6c41f)"/>${pines(262,96,44,'#3f8a68','#0d2a29',8)}${pines(306,128,66,'#1f5f45','#071a1b',5)}${[[250,238],[330,268],[420,226],[500,262],[560,232],[380,290],[290,300],[470,296]].map(([x,y],i)=>`<circle class="fly" cx="${x}" cy="${y}" r="3" style="fill:light-dark(#fff6b8,#ffe96b);animation-delay:-${i*.9}s"/>`).join('')}<path class="drift" d="M300 92q8-9 15 0 7-9 15 0M344 76q6-7 12 0 6-7 12 0" fill="none" stroke-width="2.500" stroke-linecap="round" style="stroke:light-dark(#2d6b50,#0000)"/>`},
+sea:{n:'夏の海',b:['#5cc3ea','#ffffff','#1787c4'],d:u=>`<defs>${sky(u,'#64c3ef','#fff0d2','#071233','#39689c')}</defs><rect width="800" height="340" fill="url(#${u})"/>${stars(70,170,5)}<g class="drift">${cloud(290,112,.62,'#fff','#4d6da5')}${cloud(620,84,.5,'#fff','#4d6da5')}</g><circle cx="400" cy="196" r="46" ${F('#fff3c4','#fff0c9')}/><rect y="208" width="800" height="132" ${F('#1f93c9','#0c2f58')}/><path d="M362 208h76l22 60H340z" style="fill:light-dark(#ffffff55,#fff0c933)"/><g transform="translate(545 0)"><path d="M-70 236q20-40 62-38t88 38z" ${F('#5b7d6a','#13283a')}/><path d="M-14 202l5-78h18l5 78z" ${F('#fff','#dfe7f2')}/><path d="M-11.500 178l1.700-20h19.600l1.700 20zM-8.500 142l1-18h15l1 18z" fill="#dd3b3b"/><rect x="-11" y="110" width="22" height="15" rx="2" ${F('#ffe9a8','#fff2a8')}/><path d="M-14 111l14-13 14 13z" fill="#a52b2b"/><path class="beam" d="M0 117L-420 50v110z" style="fill:light-dark(#0000,#fff2a833)"/></g>${wave(232,'#2fa6d6','#103c69',120,9)}<g class="bob"><path d="M262 238h78q-8 24-20 24h-38q-14 0-20-24z" ${F('#b5452f','#7d3b33')}/><path d="M298 232v-82l44 74z" ${F('#fff','#dbe6f5')}/><path d="M292 232v-68l-28 62z" ${F('#ffd9a0','#b7c6df')}/></g>${wave(264,'#1787c4','#0b2c52',160,12)}${wave(296,'#0f6fa8','#07203f',200,15)}`},
+anime:{n:'あの夏の空',b:['#ffffff','#8fc4ff','#ff9ec4'],d:u=>`<defs>${sky(u,'#1f74e0','#c9ecff','#070c30','#6a4aa8')}</defs><rect width="800" height="340" fill="url(#${u})"/>${stars(110,240,3)}<path class="shoot" d="M560 40l-90 46" stroke-width="2.500" stroke-linecap="round" style="stroke:light-dark(#0000,#fff)"/><g class="drift">${cloud(520,196,1.550)}${cloud(230,226,1.150)}${cloud(690,120,.6)}${cloud(330,92,.36)}</g><path d="M0 286q180-46 400-20t400-24v98H0z" ${F('#4fae62','#1c2c5c')}/><path d="M0 306q220-30 420-8t380-14v56H0z" ${F('#2f8d52','#131f45')}/><g fill="none" stroke-width="2" style="stroke:light-dark(#29415f,#0a0f2c)"><path d="M612 300V92M584 108h56M590 126h44" stroke-width="6"/><path d="M586 108Q400 176 0 70M638 108q80 24 162 6M592 126Q400 190 0 96"/></g><g transform="translate(400 282)"><path d="M-10-2l2-26h7l1 26zM3-2l0-26h7l1 26z" fill="#f2c9ab"/><path d="M-12-2h10v6h-12zM3-2h10l2 6H3z" fill="#fff"/><path d="M-17-24l6-26h24l6 26z" fill="#27407a"/><path d="M-13-48q-2-26 13-28 16 2 14 28z" ${F('#fff','#dfe6ff')}/><path d="M-13-68q-10 14-7 26l5 1q0-14 6-20zM13-68q12 8 20 0l2 4q-10 12-22 6z" ${F('#fff','#dfe6ff')}/><circle cy="-86" r="14" fill="#f2c9ab"/><path class="hair" d="M-15-84q-2-20 15-20t16 18q8 10 18 10-8 10-22 6 2 6-2 8h-20q-6-8-5-22z" fill="#2e2333"/><path d="M-8-66l20 20" stroke="#e0567c" stroke-width="4"/><rect x="6" y="-50" width="18" height="15" rx="3" fill="#e0567c"/></g><g transform="translate(446 284)" ${F('#2b2b38','#0a0f2c')}><path d="M-12 4q-4-20 8-22l-1-10 6 5h5l6-5-1 12q4 10 0 20z"/><path d="M11 2q14 0 10-14" fill="none" stroke-width="4" stroke-linecap="round" style="stroke:light-dark(#2b2b38,#0a0f2c)"/></g>`},
+city:{n:'ネオンの街',b:['#ff5fa2','#5ce1ff','#ffd84d'],d:u=>{const r=rnd(21);let a='',b='',w='';for(let x=0;x<800;x+=46){const h=90+r()*110;a+=`M${x} 340V${290-h}h42V340z`}for(let x=-10;x<800;x+=70){const h=60+r()*90,y=300-h;b+=`M${x} 340V${y}h64V340z`;for(let i=0;i<3;i++)for(let j=0;j<h/20-1;j++)if(r()>.42)w+=`<rect x="${x+10+i*17}" y="${(y+10+j*18).toFixed()}" width="9" height="10" rx="1" style="fill:light-dark(#fff3d6,${['#ffd98a','#8fe6ff','#ffb3d6'][(r()*3)|0]})"/>`}
+ const sg=(x,y,t,c)=>`<g class="neon" style="animation-delay:-${x%5}s"><rect x="${x}" y="${y}" width="26" height="${t.length*21+10}" rx="5" fill="#1a1030" stroke="${c}" stroke-width="2.500"/>${[...t].map((k,i)=>`<text x="${x+13}" y="${y+22+i*21}" text-anchor="middle" font-size="17" font-weight="700" fill="${c}" lang="ko" ${k==='ー'?`transform="rotate(90 ${x+13} ${y+16+i*21})"`:''}>${k}</text>`).join('')}</g>`;
+ return`<defs>${sky(u,'#8f86e8','#ffd0d8','#08071f','#6b2475')}</defs><rect width="800" height="340" fill="url(#${u})"/>${stars(50,120,9)}<circle cx="300" cy="86" r="30" ${F('#fff4ea','#fff1d0')}/><path d="${a}" ${F('#a08bd6','#2a1b52')}/><path d="M476 300l18-150 4-58h6l4 58 18 150h-9l-14-70h-4l-14 70z" ${F('#e8685e','#ff6a5c')}/><path d="M488 196h26M484 232h34" stroke="#fff" stroke-width="4"/><path d="${b}" ${F('#6c56ae','#150d33')}/>${w}${sg(232,190,'치킨','#ffd84d')}${sg(352,212,'카페','#5ce1ff')}${sg(552,178,'노래방','#ff5fa2')}<rect y="304" width="800" height="36" ${F('#4b3a86','#0b0720')}/>${[['#ffd84d',245],['#5ce1ff',365],['#ff5fa2',565]].map(([c,x])=>`<rect x="${x-20}" y="306" width="40" height="34" fill="${c}" opacity=".28"/>`).join('')}`}},
+stage:{n:'コンサート',b:['#ff6fd0','#8f7bff','#ffe36b'],d:u=>{const r=rnd(4);return`<defs>${sky(u,'#4a1578','#f05bb2','#0d0418','#6a1670')}</defs><rect width="800" height="340" fill="url(#${u})"/>${[[250,'#ff7ad9',-14],[330,'#8fd8ff',9],[470,'#ffe57a',-9],[550,'#b79bff',14]].map(([x,c,a],i)=>`<g class="ray" style="transform-origin:${x}px 0;--a:${a}deg;animation-delay:-${i*1.300}s"><path d="M${x-7} 0h14l66 300h-146z" fill="${c}" opacity=".3"/></g>`).join('')}<rect x="215" y="66" width="370" height="146" rx="10" fill="#1a0a2e"/><rect x="223" y="74" width="354" height="130" rx="6" ${F('#ff8fd8','#a7389b')}/><path class="pulse" style="transform-origin:400px 138px" d="M400 86l15 34 37 4-28 25 8 37-32-19-32 19 8-37-28-25 37-4z" fill="#fff6c9"/>${Array.from({length:26},()=>`<circle class="tw" style="animation-delay:-${(r()*4).toFixed(1)}s" cx="${(230+r()*340).toFixed()}" cy="${(80+r()*118).toFixed()}" r="${(1.500+r()*2.500).toFixed(1)}" fill="#fff"/>`).join('')}<path d="M150 232h500l40 30H110z" fill="#2c1248"/><path d="M110 262h580v12H110z" fill="#ff6fd0"/><path d="M400 232v-52M386 234h28" stroke="#f5e9ff" stroke-width="4" stroke-linecap="round"/><rect x="393" y="162" width="14" height="22" rx="7" fill="#f5e9ff"/>${Array.from({length:34},(_,i)=>{const x=i*24.500,y=300+(i*37)%26,c=['#ff8fdc','#9fe8ff','#ffe57a','#c3a8ff'][i%4];return`<g><g class="stick" style="transform-origin:${x+8}px ${y}px;animation-delay:-${(i%7)*.2}s"><path d="M${x+8} ${y}v-20" stroke="#1a0826" stroke-width="7" stroke-linecap="round"/><path d="M${x+8} ${y-22}v-22" stroke="${c}" stroke-width="7" stroke-linecap="round"/></g><circle cx="${x}" cy="${y+8}" r="14" ${F('#2a0f42','#12061d')}/></g>`}).join('')}<rect y="318" width="800" height="22" ${F('#2a0f42','#12061d')}/>`}},
+mascot:{n:'駅長コト',b:['#ffb3c7','#ffd9a0','#d9632a'],d:u=>`<defs>${sky(u,'#ffc7a1','#fff0dc','#231338','#8a4660')}</defs><rect width="800" height="340" fill="url(#${u})"/>${stars(50,150,13)}<g class="drift">${cloud(250,96,.5,'#fff','#6d4a78')}${cloud(600,72,.42,'#fff','#6d4a78')}</g><path d="M0 250q160-50 330-16t470-14v120H0z" ${F('#f7b48b','#4a2a4c')}/>${[[200,150],[620,140]].map(([x,y])=>`<path d="M${x-5} 300l3-${290-y}h6l4 ${290-y}z" fill="#7a4632"/><g ${F('#ffb9cb','#c06f92')}><circle cx="${x}" cy="${y}" r="46"/><circle cx="${x-38}" cy="${y+20}" r="32"/><circle cx="${x+38}" cy="${y+18}" r="34"/><circle cx="${x+8}" cy="${y-30}" r="30"/></g>`).join('')}<rect y="292" width="800" height="48" ${F('#8f5a48','#2a1830')}/><rect y="292" width="800" height="8" fill="#ffd21f"/><g transform="translate(528 0)"><path d="M-34 292v-70M34 292v-70" stroke="#5b3a30" stroke-width="6"/><rect x="-50" y="176" width="100" height="56" rx="6" fill="#fff"/><rect x="-50" y="212" width="100" height="10" fill="#d9632a"/><text y="203" text-anchor="middle" font-size="21" font-weight="700" fill="#2b1712" lang="ko">한국어</text></g><g class="bob"><path d="M330 282q-66 10-60-46 2-24 20-22 14 4 8 24-4 22 34 18z" fill="#d9632a"/><path d="M272 222q12-10 26-4M270 244q14-6 28-2M280 266q10-8 24-8" stroke="#fff3e4" stroke-width="9" fill="none"/><path d="M344 294q-6-74 56-74t56 74z" fill="#25365e"/><path d="M382 224h36l-18 32z" fill="#fff"/><path d="M396 236h8l4 26-8 8-8-8z" fill="#d1102a"/><circle cx="400" cy="276" r="3.500" fill="#e8b53c"/><g class="wave"><path d="M446 246q30-10 34-44" stroke="#25365e" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="481" cy="194" r="14" fill="#7a2f12"/></g>${koto(400,176,.86)}</g>${Array.from({length:12},(_,i)=>`<path class="petal" style="animation-delay:-${i*.9}s;--x:${(i*67)%60-30}px;fill:light-dark(#ff9db8,#ffb9cf)" d="M${180+i*40} 40q9-6 12 4-7 8-12-4z"/>`).join('')}`},
+photo:{n:'自分の写真',b:['#fff','#ffd9a0','#ff9ec4'],d:()=>{const p=photo();return p?`<image href="${p}" width="800" height="340" preserveAspectRatio="xMidYMid slice"/>`:`<rect width="800" height="340" ${F('#c9ced8','#2b2f3a')}/><g fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" style="stroke:light-dark(#ffffff,#7d8496)"><rect x="318" y="108" width="164" height="124" rx="16"/><circle cx="360" cy="146" r="12"/><path d="M326 214l46-40 32 26 34-34 38 38"/></g>`}}};
+const PK='ko-photo-v1',photo=()=>{try{const p=localStorage.getItem(PK)||'';return/^data:image\/jpeg;base64,[\w+/=]+$/.test(p)?p:''}catch(e){return''}};
+const scene=(k,thumb)=>{const u='g'+uid++,p=k==='photo'&&photo();return p&&!thumb?`<img src="${p}" alt="">`:`<svg viewBox="0 0 800 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${SCENES[k].d(u)}</svg>`};
+let drawn='';
+function skin(force){const k=SCENES[st.s.k]?st.s.k:'seoul',R=document.documentElement;R.dataset.skin=k;R.dataset.mode=st.s.m||'auto';if(st.s.ph!=null)R.style.setProperty('--ph',st.s.ph);if(drawn!==k||force){drawn=k;$('scene').innerHTML=scene(k)+'<i></i>'}}
+
+function burst(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const b=$('burst'),c=SCENES[drawn].b;b.innerHTML=Array.from({length:22},(_,i)=>{const a=Math.random()*6.283,d=70+Math.random()*130;return`<i style="--x:${(Math.cos(a)*d).toFixed()}px;--y:${(Math.sin(a)*d-50).toFixed()}px;--r:${(Math.random()*540).toFixed()}deg;background:${c[i%3]};${i%2?'border-radius:50%':''}"></i>`}).join('');setTimeout(()=>b.innerHTML='',1100)}
+function themes(){const mode=st.s.m||'auto';$('modes').innerHTML=[['auto','自動'],['light','ライト'],['dark','ダーク']].map(([v,x])=>`<button data-m="${v}" aria-pressed="${mode===v}">${x}</button>`).join('');
+ $('skins').innerHTML=Object.entries(SCENES).map(([k,s])=>`<button data-k="${k}" aria-pressed="${drawn===k}"><span>${scene(k,true)}</span><b>${s.n}</b></button>`).join('');$('phr').hidden=drawn!=='photo'}
+const pickS=o=>{st.s={...st.s,...o,t:Date.now()};save();skin(true);themes()};
+for(const b of document.querySelectorAll('.tb'))b.onclick=()=>{themes();$('sheet').showModal()};
+$('shx').onclick=()=>$('sheet').close();$('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').close()};
+$('modes').onclick=e=>{const m=e.target.dataset.m;if(m)pickS({m})};
+$('skins').onclick=e=>{const b=e.target.closest('button');if(!b)return;pickS({k:b.dataset.k});if(b.dataset.k==='photo'&&!photo())$('phf').click()};
+$('phf').onchange=async()=>{const f=$('phf').files[0];if(!f)return;$('phf').value='';try{const im=new Image(),u=URL.createObjectURL(f);im.src=u;await im.decode();const s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+ const t=document.createElement('canvas');t.width=t.height=40;const y=t.getContext('2d');y.drawImage(c,0,0,40,40);const d=y.getImageData(0,0,40,40).data,H=Array(24).fill(0);for(let i=0;i<d.length;i+=4){const[r,g,b]=[d[i]/255,d[i+1]/255,d[i+2]/255],M=Math.max(r,g,b),m=Math.min(r,g,b),q=M-m;if(q<.12)continue;const h=M===r?((g-b)/q+6)%6:M===g?(b-r)/q+2:(r-g)/q+4;H[Math.floor(h*4)%24]+=q}
+ const ph=Math.max(...H)?H.indexOf(Math.max(...H))*15+7:220;let q=.82,p=c.toDataURL('image/jpeg',q);while(p.length>1.500e6&&q>.4)p=c.toDataURL('image/jpeg',q-=.12);localStorage.setItem(PK,p);$('phm').textContent='写真はこの端末にだけ保存されます。';pickS({k:'photo',ph})}catch(e){$('phm').textContent='この写真は使えません。JPGかPNGを選んでください。'}};
+
+let view='home',topic=0,q=[],i=0,first={},ans=null,hint=0,typed='',good=0,total=0,rep={},mode='gap',pick=[];
+const show=v=>{view=v;document.body.dataset.view=v;turn++;player.pause();told('');yp?.pauseVideo?.();for(const m of['home','study','fin','list','watch','play'])$(m).hidden=m!==v;document.querySelector('nav').hidden=['study','fin','play'].includes(v);$('navHome').setAttribute('aria-current',v==='home');$('navWatch').setAttribute('aria-current',v==='watch');$('navList').setAttribute('aria-current',v==='list');scrollTo(0,0)};
+const pool=()=>topic?all.filter(c=>c.t===LINES[topic].id):all;
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const due=()=>pool().filter(c=>st.c[c.w]&&st.c[c.w].d<=today()).sort((a,b)=>st.c[a.w].d-st.c[b.w].d),fresh=()=>pool().filter(c=>!st.c[c.w]);
+const left=()=>Math.max(0,st.s.n-(st.a[today()]?.[2]||0));
+const streak=()=>{let d=today(),n=0;if(!st.a[d])d--;while(st.a[d]){n++;d--}return n};
+const segs=(k,t,o)=>`<fieldset><legend>${t}</legend><div class="seg">${o.map(([v,x])=>`<button data-s="${k}" data-v="${v}" aria-pressed="${String(st.s[k])===String(v)}">${x}</button>`).join('')}</div></fieldset>`;
+const film=(f,n)=>`<button data-v="${f.id}"><span class="th" lang="ko" style="--a:${f.a};--b:${f.b}">${f.h}<img src="https://i.ytimg.com/vi/${f.id}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><em>${Math.floor(f.s/60)}:${String(f.s%60).padStart(2,'0')}</em></span><span class="tx"><b>${esc(f.t)}</b>${esc(f.d)}<br><span class="lvd" aria-label="難しさ ${f.l}/5">${'●'.repeat(f.l)}${'○'.repeat(5-f.l)}</span> ${esc(f.k)}</span></button>`;
+
+function home(){show('home');const L=LINES[topic],did=st.a[today()]?.[2]||0;
+ $('tKan').textContent=L.kan;$('tKr').textContent=L.kr;$('rn').textContent=did;$('rt').textContent=did>=st.s.n?'今日の目標達成':`今日の目標 ${st.s.n}語`;$('arc').style.strokeDashoffset=100-Math.min(1,did/st.s.n)*100;$('arc').style.opacity=did?1:0;
+ const d=due().length,f=Math.min(left(),fresh().length);$('plan').innerHTML=`<span><b>${d}</b>復習する単語</span><span><b>${f}</b>残りの新しい単語</span><span><b>${streak()}日</b>連続学習</span>`;
+ $('start').textContent=d+f?'出発する':fresh().length?'今日の分は完了、もっと学ぶ':'先に復習する';
+ $('pickF').innerHTML=VIDEOS.map(film).join('');
+ $('map').innerHTML=LINES.map((l,k)=>{const cs=k?all.filter(c=>c.t===l.id):all,seen=cs.filter(c=>st.c[c.w]).length,ok=cs.filter(c=>st.c[c.w]?.l>=4).length;return`<li><button data-k="${k}" aria-pressed="${k===topic}"><i style="--p:${seen/cs.length*100}%"></i><b>${l.kr}</b><em>${ok?`覚えた ${ok} · `:''}${seen}/${cs.length}</em><svg viewBox="0 0 24 24"><path d="M5 12.500l5 5L19.500 7"/></svg></button></li>`}).join('');
+ $('sets').innerHTML=segs('n','1日の新しい単語',[[5,'5'],[10,'10'],[20,'20'],[30,'30']])+segs('q','問題のタイプ',[['mix','ミックス'],['gap','穴うめ'],['listen','聞き取り']])+segs('kn','カナの読みがな',[[1,'表示'],[0,'非表示']])+segs('i','入力方法',[['tile','文字を選ぶ'],['type','キーボード']])+segs('p','答えたあとの例文再生',[[1,'オン'],[0,'オフ']]);note()}
+function start(){let c=[...due().slice(0,20),...shuffle(fresh()).slice(0,left())];if(!c.length)c=shuffle(fresh()).slice(0,10);if(!c.length)c=pool().sort((a,b)=>st.c[a.w].d-st.c[b.w].d).slice(0,10);
+ q=c.map(x=>x.w);i=0;first={};rep={};good=0;total=q.length;ans=null;show('study');ask()}
+function ask(){const c=by[q[i]],old=st.c[c.w];ans=null;hint=0;typed='';pick=[];turn++;player.pause();told('');load(c.t).catch(()=>{});
+ mode=st.s.q==='listen'||st.s.q==='mix'&&old&&old.l%2===0?'listen':'gap';draw();if(mode==='listen')say(c,'s')}
+const sentence=c=>c.s.split(' ').map(w=>!w.includes('_')?rb(w):ans?`<ruby>${w.split('_').map(esc).join(`<span id="gap" class="ok">${esc(c.w)}</span>`)}<rt lang="ja">${esc(yomi(bare(w.replace('_',c.w))===bare(c.w)?c.w:w.replace('_',c.w)))}</rt></ruby>`:w.split('_').map(esc).join('<span id="gap"></span>')).join(' ');
+function draw(){const c=by[q[i]],tile=st.s.i==='tile',L=TOPICS.find(t=>t.id===c.t),R=Object.keys(rep).length;
+ $('rail').firstElementChild.style.width=Math.max(ans?0:3,R/total*100)+'%';$('cnt').textContent=R+'/'+total;
+ $('kind').textContent=(mode==='listen'?'聞こえた単語を入れてください':'空いているところをうめてください')+' · '+L.kr;
+ $('ko').innerHTML=mode==='listen'&&!ans?'':mark(c.k);$('again').hidden=mode!=='listen'||!!ans;$('ja').className=st.s.kn?'':'nk';$('ja').innerHTML=sentence(c);
+ $('ask').hidden=!!ans;$('fb').hidden=!ans;$('f').hidden=tile;$('tiles').hidden=!tile;$('say1').textContent='';$('known').hidden=!!st.c[c.w];$('swap').textContent=tile?'キーボードで入力':'文字を選んで入力';
+ if(ans)return feed();$('in').value=typed;
+ if(tile){const S=[...bare(c.w)],n=Math.max(10,Math.ceil((S.length+3)/5)*5),jam=/^[ㄱ-ㅣ]+$/.test(c.w)?[...'ㅋㅎㅠㅜㅇㄷ']:SYL,t=[...S];while(t.length<n)t.push(jam[Math.floor(Math.random()*jam.length)]);$('pad').innerHTML=shuffle(t).map((x,j)=>`<button data-j="${j}">${x}</button>`).join('')}
+ gap()}
+function gap(){const c=by[q[i]],g=$('gap');g.className=typed?'':'e';if(typed)g.textContent=typed;else g.innerHTML='<span></span>'.repeat(bare(c.w).length)}
+function check(v,skip){const c=by[q[i]],n=bare(v);if(!skip&&!n){$('say1').textContent='答えを入れてください。';return}grade(c,!skip&&n===bare(c.w),v)}
+function grade(c,ok,v,known){const d=today(),o=st.c[c.w];
+ if(!(c.w in first)){first[c.w]=ok&&hint<1;if(ok)good++;const a=st.a[d]||[0,0,0];st.a[d]=[a[0]+1,a[1]+(ok?1:0),a[2]+(o||known?0:1)];const l=known?5:!ok?1:hint?Math.max(1,o?.l||1):Math.min(6,(o?.l||0)+1);st.c[c.w]={l,d:d+GAP[l],t:Date.now(),x:(o?.x||0)+(ok?0:1)};save()}
+ if(ok)rep[c.w]=1;else q.splice(Math.min(q.length,i+4),0,c.w);ans={ok,v,known};draw();if(ok)burst();if(!known&&st.s.p)say(c,'s');$('next').focus({preventScroll:true})}
+function feed(){const c=by[q[i]],x=st.c[c.w],r=$('res');r.className=ans.ok?'':'no';r.textContent=ans.ok?`正解です。${GAP[x.l]}日後にまた出ます。`:ans.v?`おしい！ あなたの答え: ${ans.v}`:'答えを確認して、少しあとにもう一度。';
+ $('aKana').textContent=c.r;$('aKan').textContent=c.w;$('aKr').innerHTML=`<b>${esc(c.m)}</b>${c.h?`<small>漢字 ${esc(c.h)}</small>`:''}`;$('tip').textContent=c.n;$('tip').hidden=!c.n;
+ $('pal').innerHTML=drawn==='mascot'?`<svg viewBox="-90 -98 180 166">${koto(0,0,1,ans.ok?'yay':'sad')}</svg>`:'';$('next').textContent=i+1>=q.length?'結果を見る':'次へ'}
+function next(){i++;if(i>=q.length)return finish();ask();scrollTo(0,0);if(st.s.i==='type')$('in').focus()}
+function finish(){show('fin');$('big').textContent=`${good}/${total}`;$('score').textContent=`一度で正解した単語 · 連続${streak()}日目`;const m=Object.keys(first).filter(w=>!first[w]);$('miss').hidden=!m.length;$('miss').innerHTML=m.map(w=>`<li><b lang="ko" style="font-size:20px">${esc(w)}</b> ${by[w].r}<br>${esc(by[w].m)}</li>`).join('')}
+
+let lt='all',ls='all';const list=()=>{show('list');rows()};
+function rows(){$('fT').innerHTML=LINES.map(l=>`<button data-t="${l.id}" aria-pressed="${lt===l.id}">${l.id==='all'?'すべて':l.kr}</button>`).join('');
+ $('fS').innerHTML=[['all','すべての状態'],['new','まだ'],['hard','まちがえた'],['ok','覚えた']].map(([v,x])=>`<button data-f="${v}" aria-pressed="${ls===v}">${x}</button>`).join('');
+ const s=$('q').value.trim(),k=s.replace(/[ぁ-ん]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)),r=all.filter(c=>{const x=st.c[c.w];return(lt==='all'||c.t===lt)&&(ls==='all'||ls==='new'&&!x||ls==='hard'&&x?.x>0&&x.l<4||ls==='ok'&&x?.l>=4)&&(!s||c.w.includes(s)||c.r.includes(k)||c.m.includes(s)||c.h.includes(s))});
+ $('rows').hidden=!r.length;$('lc').textContent=r.length?`${r.length}語 · 押すと例文が開きます`:'条件に合う単語がありません。';
+ $('rows').innerHTML=r.map(c=>`<details><summary><span><b lang="ko">${esc(c.w)}</b><small>${c.r}</small><br>${esc(c.m)}</span><span class="lv" role="img" aria-label="記憶の段階 ${st.c[c.w]?.l||0}/6">${[1,2,3,4,5,6].map(n=>`<i class="${st.c[c.w]?.l>=n?'on':''}"></i>`).join('')}</span></summary><div class="ex"><p lang="ko" class="${st.s.kn?'':'nk'}">${line(full(c))}</p><p class="tr">${mark(c.k)}</p>${c.h||c.n?`<p><small>${c.h?`漢字 ${esc(c.h)}。`:''}${esc(c.n)}</small></p>`:''}<button data-w="${esc(c.w)}" data-k="s">例文を聞く</button> <button data-w="${esc(c.w)}" data-k="w">単語を聞く</button></div></details>`).join('')}
+
+// ---- 動画 ----
+// YouTubeプレーヤーは通常のWebアドレスで開いたときだけ使える。Claudeの中ではYouTubeの該当シーンへのリンクを出す
+const EMBED=!window.claude&&/^https?:$/.test(location.protocol);let api=null,yp=null;
+const ytApi=()=>api||(api=new Promise((ok,no)=>{if(window.YT?.Player)return ok();window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{api=null;no()};document.head.append(s)}));
+const V={on:false,to:0,want:0,paused:true,get currentTime(){return Date.now()<this.to?this.want:yp?.getCurrentTime?.()||0},set currentTime(t){this.want=t;this.to=Date.now()+700;yp?.seekTo?.(t,true)},get seeking(){return Date.now()<this.to},play(){yp?.playVideo?.()},pause(){yp?.pauseVideo?.()},set rate(r){yp?.setPlaybackRate?.(r)}};
+let vk='all',FM=null,cues=[],cur=-1,held=false,raf=0,seen={},job=0,bad=0;
+function watch(){show('watch');const K=['all',...new Set(VIDEOS.map(f=>f.k))];$('fK').innerHTML=K.map(k=>`<button data-k="${k}" aria-pressed="${vk===k}">${k==='all'?'すべて':k}</button>`).join('');$('films').innerHTML=VIDEOS.filter(f=>vk==='all'||f.k===vk).map(film).join('');savedList()}
+function savedList(){const L=Object.entries(st.v).filter(([,v])=>!v.x).sort((a,b)=>b[1].t-a[1].t);$('none').hidden=!!L.length;$('saved').hidden=$('hideJ').hidden=!L.length;
+ $('hideJ').innerHTML=[[0,'韓国語を表示'],[1,'隠して思い出す']].map(([v,x])=>`<button data-v="${v}" aria-pressed="${st.s.vh===v}">${x}</button>`).join('');
+ $('saved').innerHTML=L.map(([j,v])=>`<article><p class="k">${esc(v.k)}</p>${st.s.vh?'<button class="veil" data-a="see">韓国語を見る</button>':''}<p class="ln ${st.s.kn?'':'nk'}" lang="ko"${st.s.vh?' hidden':''}>${line(j)}</p><small>${esc(v.s)}</small><div class="act"><button data-a="del" data-j="${esc(j)}">削除</button></div></article>`).join('')}
+async function open(id){FM=VIDEOS.find(f=>f.id===id);if(!FM)return;cues=FM.L.map(([s,e,j,k,p])=>({s,e,j,k,p}));cur=-1;held=false;seen={};const my=++job;$('ptitle').textContent=FM.t;$('pm').textContent='';yp?.destroy?.();yp=null;V.on=false;V.paused=true;$('ybox').innerHTML='';$('stage').hidden=!EMBED;
+ $('cr').innerHTML=`動画: <a href="https://www.youtube.com/watch?v=${FM.id}" target="_blank" rel="noopener">${esc(FM.c)}</a>（<a href="https://creativecommons.org/licenses/by/3.0/deed.ja" target="_blank" rel="noopener">CC BY</a>）。字幕は表記を整え、日本語訳と解説を加えています。`;
+ show('play');options();lines();cueAt(0);if(!EMBED)return;
+ try{$('pm').textContent='YouTubeを読み込んでいます。';await ytApi();if(my!==job)return;const d=document.createElement('div');$('ybox').append(d);
+  yp=new YT.Player(d,{videoId:id,playerVars:{playsinline:1,rel:0,cc_load_policy:0,origin:location.origin},events:{onReady:()=>{if(my!==job)return;V.on=true;$('pm').textContent='';V.rate=st.s.vs;cue()},
+   onStateChange:e=>{if(my!==job)return;if(e.data===1){V.paused=false;onPlay()}else if(e.data===2||e.data===0){V.paused=true;$('pp').textContent='再生'}},
+   onError:()=>{if(my!==job)return;$('pm').textContent='この動画はアプリの中で再生できません。下のボタンからYouTubeで見てください。';bad=job;jump()}}})}catch(e){$('pm').textContent='YouTubeを読み込めませんでした。通信を確認してください。';bad=job;jump()}}
+function jump(){const c=cues[cur],on=!EMBED||bad===job;$('jump').hidden=!on;if(on&&FM)$('jump').href=`https://www.youtube.com/watch?v=${FM.id}&t=${Math.max(0,Math.floor(c?.s||0))}s`}
+const lines=()=>{$('tl').innerHTML=cues.map((c,i)=>`<button data-i="${i}"><time>${Math.floor(c.s/60)}:${String(Math.floor(c.s%60)).padStart(2,'0')}</time><span lang="ko">${esc(c.j)}<small lang="ja">${esc(c.k)}</small></span></button>`).join('');veil()},veil=()=>{$('tl').style.filter=st.s.vj?'':'blur(7px)';$('tl').classList.toggle('nok',!st.s.vk)};
+const options=()=>{$('opt').innerHTML=segs('vj','韓国語字幕',[[1,'表示'],[0,'隠して聞く']])+segs('vk','日本語訳',[[1,'表示'],[0,'隠す']])+segs('kn','カナの読みがな',[[1,'表示'],[0,'非表示']])+(EMBED?segs('vr','再生のしかた',[['none','続けて'],['step','1セリフずつ'],['one','くり返し']])+segs('vs','速さ',[[.5,'0.5倍'],[.75,'0.75倍'],[1,'1倍']]):'')};
+const hits=j=>{const h=all.filter(c=>bare(c.w).length>1&&(' '+j).includes(' '+c.w));return h.filter(c=>!h.some(d=>d!==c&&d.w.length>c.w.length&&d.w.includes(c.w))).slice(0,8)};
+function cueAt(i){const c=cues[i];if(!c||i===cur)return;$('tl').querySelector('[aria-current]')?.removeAttribute('aria-current');cur=i;$('tl').querySelector(`[data-i="${i}"]`)?.setAttribute('aria-current','true');cue()}
+function cue(){const c=cues[cur];if(!c)return;jump();const sj=st.s.vj||seen['j'+cur],sk=st.s.vk||seen['k'+cur],W=hits(c.j);$('who').textContent=`${cur+1}/${cues.length}`;$('cj').className=st.s.kn?'':'nk';$('cj').innerHTML=sj?line(c.j):'';$('sj').hidden=!!sj;$('ck').textContent=sk?c.k:'';$('sk').hidden=!!sk;$('pnt').textContent=sj&&c.p?'ポイント: '+c.p:'';
+ $('vh').hidden=$('vw').hidden=!sj||!W.length;$('vw').innerHTML=W.map(w=>`<li><b lang="ko">${esc(w.w)}</b> <small>${w.r}</small><br>${esc(w.m)}</li>`).join('');const v=st.v[c.j];$('sv').textContent=v&&!v.x?'保存済み':'保存';$('rp').hidden=$('pp').hidden=!EMBED}
+function seek(i){i=Math.max(0,Math.min(cues.length-1,i));held=false;cueAt(i);if(V.on){V.currentTime=Math.max(0,cues[i].s-.2);V.play()}}
+function onPlay(){$('pp').textContent='止める';if(held){held=false;if(cur+1<cues.length){cueAt(cur+1);V.currentTime=Math.max(0,cues[cur].s-.2)}}if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){raf=0;if(V.paused||view!=='play')return;raf=requestAnimationFrame(tick);if(V.seeking)return;const t=V.currentTime,c=cues[cur];if(st.s.vr!=='none'&&c&&t>=c.e&&t<c.e+1.200){if(st.s.vr==='one')V.currentTime=Math.max(0,c.s-.2);else{held=true;V.pause()}return}
+ let a=0,b=cues.length-1,k=0;while(a<=b){const m=a+b>>1;if(cues[m].s<=t+.02){k=m;a=m+1}else b=m-1}if(k!==cur&&!(st.s.vr!=='none'&&c&&t>=c.s-.5&&t<c.e))cueAt(k)}
+
+$('navHome').onclick=$('quit').onclick=$('toHome').onclick=home;$('navList').onclick=list;$('navWatch').onclick=watch;$('start').onclick=$('more').onclick=start;
+$('prevT').onclick=()=>{topic=(topic+LINES.length-1)%LINES.length;const y=scrollY;home();scrollTo(0,y)};$('nextT').onclick=()=>{topic=(topic+1)%LINES.length;const y=scrollY;home();scrollTo(0,y)};
+$('map').onclick=e=>{const b=e.target.closest('button');if(b){topic=+b.dataset.k;home()}};$('pickF').onclick=$('films').onclick=e=>{const b=e.target.closest('button');if(b)open(b.dataset.v)};$('fK').onclick=e=>{const k=e.target.dataset.k;if(k){vk=k;const y=scrollY;watch();scrollTo(0,y)}};
+$('sets').onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.s,b.dataset.v);const y=scrollY;home();scrollTo(0,y)};
+$('f').onsubmit=e=>{e.preventDefault();if(!ans)check($('in').value)};$('in').oninput=()=>{typed=$('in').value;gap()};
+$('pad').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;typed+=b.textContent;pick.push(b);b.disabled=true;gap()};
+$('del').onclick=()=>{const b=pick.pop();if(b){b.disabled=false;typed=[...typed].slice(0,-1).join('');gap()}};$('chk').onclick=()=>check(typed);$('again').onclick=()=>say(by[q[i]],'s');
+$('hint').onclick=()=>{const c=by[q[i]],w=[...bare(c.w)];hint++;const n=Math.min(hint,Math.max(1,w.length-1));$('say1').textContent=`ヒント: ${w.slice(0,n).join('')}${'○'.repeat(w.length-n)}（${c.r}）`};
+$('giveup').onclick=()=>check('',1);$('known').onclick=()=>grade(by[q[i]],true,'',true);$('swap').onclick=()=>{set('i',st.s.i==='tile'?'type':'tile');typed='';pick=[];draw()};
+$('sSent').onclick=()=>say(by[q[i]],'s');$('sSlow').onclick=()=>say(by[q[i]],'s',.7);$('sWord').onclick=()=>say(by[q[i]],'w');$('next').onclick=next;
+$('q').oninput=rows;$('fT').onclick=e=>{if(e.target.dataset.t){lt=e.target.dataset.t;rows()}};$('fS').onclick=e=>{if(e.target.dataset.f){ls=e.target.dataset.f;rows()}};$('rows').onclick=e=>{const w=e.target.dataset?.w;if(w)say(by[w],e.target.dataset.k)};
+$('pq').onclick=()=>{job++;yp?.destroy?.();yp=null;V.on=false;watch()};$('pv').onclick=()=>seek(cur-1);$('nx').onclick=()=>seek(cur+1);$('rp').onclick=()=>seek(cur);$('pp').onclick=()=>V.paused?V.play():V.pause();
+$('sj').onclick=()=>{seen['j'+cur]=1;cue()};$('sk').onclick=()=>{seen['k'+cur]=1;cue()};$('tl').onclick=e=>{const b=e.target.closest('button');if(b){seek(+b.dataset.i);if(!EMBED)$('cue').scrollIntoView({block:'center'})}};
+$('opt').onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.s,b.dataset.v);V.rate=st.s.vs;options();veil();cue()};
+$('sv').onclick=()=>{const c=cues[cur],v=st.v[c.j];st.v[c.j]=v&&!v.x?{t:Date.now(),x:1}:{t:Date.now(),k:c.k,s:FM.t};save();cue()};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(cues[cur].j);$('pm').textContent='コピーしました。'}catch(e){$('pm').textContent='コピーできませんでした。セリフを長押ししてください。'}};
+$('hideJ').onclick=e=>{const b=e.target.closest('button');if(b){set('vh',b.dataset.v);savedList()}};$('saved').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='see'){b.nextElementSibling.hidden=false;b.hidden=true}else{st.v[b.dataset.j]={t:Date.now(),x:1};save();savedList()}};
+if(EMBED){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l)}
+const boot=d=>{d=d||{};topic=d.topic||0;if(d.view==='study'&&d.q?.length&&d.q.every(w=>by[w])){({q,i,first,ans,hint,typed,good,total,rep,mode}=d);show('study');draw()}else if(d.view==='play'&&d.f)open(d.f);else home()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({view,topic,q,i,first,ans,hint,typed,good,total,rep,mode,f:FM?.id}));
+skin();home();if(hot?.ready)hot.ready(boot);else if(hot?.data)boot(hot.data);
+}
+</script>
+</body>
+</html>
